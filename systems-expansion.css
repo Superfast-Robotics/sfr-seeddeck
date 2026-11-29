@@ -1,5 +1,15 @@
 /* Extend the hardware direction while preserving the main headline. */
 .systems-slide .systems-stack strong { font-size:33px; }
+.systems-slide .orin-target {
+  display:flex;flex-direction:column;align-items:flex-start;width:220px;min-height:192px;
+}
+.systems-slide .orin-target strong {
+  margin-top:21px;font:400 41px/1.12 var(--font-body);letter-spacing:-.045em;white-space:nowrap;
+}
+.systems-slide .orin-target p {
+  margin:8px 0 0;color:#aab6d0;font:400 22px/1.3 var(--font-body);letter-spacing:-.02em;
+}
+.systems-slide .orin-target i { margin-top:auto; }
 .binary-target { position:absolute; left:1158px; top:455px; width:378px; height:245px; padding:26px; border:1px solid #8194ff66; border-radius:9px; background:linear-gradient(135deg,#8194ff12,#8194ff03 75%); box-shadow:0 0 50px #607eff0b; }
 .binary-target>.eyebrow { display:block; font-size:13px; letter-spacing:.1em; color:#9caeff; }
 .binary-target strong { display:block; margin-top:21px; font:400 39px/1.12 var(--font-body); letter-spacing:-1.8px; color:var(--ink); }
