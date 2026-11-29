@@ -1,0 +1,82 @@
+.breakeven-slide .commercial-title {
+  top: 164px;
+}
+
+.breakeven-intro {
+  position: absolute;
+  top: 278px;
+  left: 66px;
+  color: #b4bed3;
+  font: 400 28px/1.35 var(--font-body);
+  letter-spacing: -.025em;
+}
+
+.breakeven-cases {
+  position: absolute;
+  inset: 371px 64px auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 64px;
+}
+
+.breakeven-case {
+  padding-top: 24px;
+  border-top: 1px solid #46516b;
+}
+
+.breakeven-case:first-child {
+  border-color: var(--accent);
+}
+
+.breakeven-case h3,
+.breakeven-outlook h3 {
+  color: #a6b3ca;
+  font: 500 17px/1.3 var(--font-label);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.breakeven-count {
+  margin: 20px 0;
+  font: 450 125px/.98 var(--font-body);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: -.07em;
+}
+
+.breakeven-case:first-child .breakeven-count {
+  color: #a6b3ff;
+}
+
+.breakeven-mix {
+  color: #c0c9dc;
+  font: 400 22px/1.4 var(--font-body);
+  letter-spacing: -.02em;
+}
+
+.breakeven-outlook {
+  position: absolute;
+  inset: 677px 64px auto;
+  display: flex;
+  align-items: baseline;
+  gap: 30px;
+  padding-top: 23px;
+  border-top: 1px solid #303647;
+}
+
+.breakeven-outlook p {
+  color: #bbc4d9;
+  font: 400 24px/1.35 var(--font-body);
+  letter-spacing: -.025em;
+}
+
+.breakeven-outlook strong {
+  color: var(--ink);
+  font-weight: 550;
+}
+
+.breakeven-basis {
+  position: absolute;
+  inset: 763px 64px auto;
+  color: #96a3bc;
+  font: 400 17px/1.45 var(--font-body);
+}
