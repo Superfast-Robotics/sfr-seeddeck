@@ -14,6 +14,10 @@
     {x:736, lift:108, radius:73, spacing:6.8, light:0.47, tint:[156,173,225]},
     {x:1240, lift:174, radius:108, spacing:11.6, light:1, tint:[146,163,255]}
   ];
+  const sizeCounters = [...slide.querySelectorAll('.paths-columns article')].map(article => {
+    const element = article.querySelector('[data-size-start]');
+    return element && {element, start:Number(element.dataset.sizeStart)};
+  });
   const layers = 9;
   const corners = [[-1,-1],[1,-1],[1,1],[-1,1]];
   const mix = (a,b,t) => a + (b-a)*t;
@@ -124,9 +128,14 @@
     context.clearRect(0,0,width,height);
     models.forEach((model,i) => {
       const phase=(seconds/4.8)%1;
-      // Descend immediately, then lift and open in a continuous loop.
+      // Hold the endpoints long enough to read the size before the next transition.
       const t=(i===0 || still) ? 1 :
-        phase<.48 ? smooth(phase/.48) : phase<.72 ? 1 : 1-smooth((phase-.72)/.28);
+        phase<.48 ? smooth(clamp((phase-.08)/.40)) : phase<.75 ? 1 : 1-smooth((phase-.75)/.25);
+      const counter=sizeCounters[i];
+      if (counter) {
+        const value=String(Math.round(mix(counter.start,1,t)));
+        if (counter.element.textContent!==value) counter.element.textContent=value;
+      }
       const angle=still ? .58 : .57+seconds*(i===0?.64:.82)+i*.14;
       const glow=model.light*t*t*(.93+.07*Math.sin(4.1*seconds));
       if (still && i>0) drawStack(model,0,angle,true);
