@@ -42,7 +42,7 @@ html,body {
 }
 
 /* The larger phrases use a light editorial voice; emphasis is true italic. */
-.cover h1,.slide-title,.success-copy,.economics-takeaway,
+.cover h1,.slide-title,.economics-takeaway,
 .solution-copy .solution-title,.systems-title,.closing-slide h2 {
   font-family:var(--font-display);
   font-weight:400;
@@ -50,7 +50,7 @@ html,body {
 }
 .cover h1 { font-size:140px; line-height:1.03; letter-spacing:-.043em; }
 .cover h1 .cover-model { font-size:88px; letter-spacing:-.04em; }
-.cover h1 em,.success-copy em,.systems-title em,.closing-slide h2 em {
+.cover h1 em,.systems-title em,.closing-slide h2 em {
   font-family:var(--font-display);
   font-style:italic;
   font-weight:400;
@@ -58,8 +58,16 @@ html,body {
 .cover-copy { top:260px; }
 .cover-copy p { margin-top:38px; font-size:29px; line-height:1.45; letter-spacing:-.035em; }
 .slide-title { font-size:82px; line-height:1.02; }
-.success-copy { font-size:53px; line-height:1.11; }
-.success-label { font-size:27px; letter-spacing:-.035em; }
+.success-slide .success-label {
+  left:65px;top:204px;color:var(--accent);font:500 16px/1.4 var(--font-label);letter-spacing:.12em;
+}
+.success-slide .success-number {
+  left:60px;top:262px;max-width:740px;font:400 106px/.98 var(--font-display);letter-spacing:-.045em;
+}
+.success-slide .success-number em {font-style:italic;color:var(--accent);}
+.success-slide .success-copy {
+  left:66px;top:505px;width:680px;color:#bac3d5;font:400 30px/1.48 var(--font-body);letter-spacing:-.03em;
+}
 .economics-takeaway { font-size:76px; }
 .solution-copy .solution-title { font-size:85px; line-height:.99; letter-spacing:-.04em; }
 .solution-detail { font-size:24px; letter-spacing:-.025em; }
@@ -67,15 +75,13 @@ html,body {
 .closing-slide h2 { font-size:120px; line-height:1.03; letter-spacing:-.04em; }
 
 /* Evidence remains immediate to read: sans-serif numbers, consistent rhythm. */
-.success-number,.thor-price strong,.solution-copy h2,
+.thor-price strong,.solution-copy h2,
 .origin-main h2,.benchmark-head h2,.trials-heading h2 {
   font-family:var(--font-body);
   font-weight:400;
   font-feature-settings:'lnum' 1,'tnum' 1;
   letter-spacing:-.07em;
 }
-.success-number { font-size:174px; }
-.success-number span { font-size:108px; letter-spacing:-.055em; }
 .thor-price strong { font-size:155px; }
 .solution-copy h2 { font-size:161px; }
 .origin-main h2 { font-size:209px; }
