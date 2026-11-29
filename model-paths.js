@@ -121,6 +121,21 @@
     }
   }
 
+  function drawModel(model, packed, angle, seconds, hasOrbits, ghost=false) {
+    const centerY=floor-model.lift*(1-packed);
+    const offset=mix(model.radius,28,packed)*.14;
+    context.save();
+    context.translate(model.x,centerY);
+    context.rotate(-.18);
+    // Project the orbit of the stack's center around its off-center spindle.
+    context.translate(offset*Math.cos(angle),offset*.32*Math.sin(angle));
+    context.translate(-model.x,-centerY);
+    if (hasOrbits) drawOrbits(model,packed,seconds,false);
+    drawStack(model,packed,angle,ghost);
+    if (hasOrbits) drawOrbits(model,packed,seconds,true);
+    context.restore();
+  }
+
   function draw(seconds, still=false) {
     const dpi=still?2:Math.min(2,Math.max(1,window.devicePixelRatio||1));
     if (dpi!==ratio) {
@@ -146,7 +161,7 @@
       }
       const angle=still ? .58 : .57+seconds*(i===0?.64:.82)+i*.14;
       const glow=model.light*t*t*(.93+.07*Math.sin(4.1*seconds));
-      if (still && i>0) drawStack(model,0,angle,true);
+      if (still && i>0) drawModel(model,0,angle,seconds,false,true);
       context.save();
       context.translate(model.x,floor+8);context.scale(1,.38);
       const radius=67+108*model.light;
@@ -156,12 +171,8 @@
       gradient.addColorStop(1,color([91,109,251],0));
       context.fillStyle=gradient;context.fillRect(-radius,-radius,radius*2,radius*2);
       context.restore();
-      if (i===2) {
-        drawPulse(model,phase);
-        drawOrbits(model,t,seconds,false);
-      }
-      drawStack(model,t,angle);
-      if (i===2) drawOrbits(model,t,seconds,true);
+      if (i===2) drawPulse(model,phase);
+      drawModel(model,t,angle,seconds,i===2);
     });
   }
 
