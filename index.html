@@ -51,7 +51,8 @@
   <link rel="stylesheet" href="seeddeck-v25-refinements.css">
   <link rel="stylesheet" href="seeddeck-v28.css">
   <link rel="stylesheet" href="seeddeck-v29.css">
-  <link rel="stylesheet" href="model-paths.css">
+  <link rel="stylesheet" href="model-paths.css?v=31">
+  <script src="model-paths.js?v=31" defer></script>
 </head>
 <body>
   <main id="viewport" aria-label="Superfast Robotics pitch presentation">
@@ -135,73 +136,17 @@
       </section>
 
       <section id="slide-9" aria-label="Slide 9" class="slide model-paths" data-title="Start larger. Deploy tiny." aria-hidden="true" inert>
-        <p class="paths-kicker">OUR APPROACH</p>
         <h2 class="paths-title">Start larger. <em>Deploy tiny.</em></h2>
-        <svg class="paths-chart" viewBox="0 0 1472 348" role="img" aria-labelledby="paths-chart-title paths-chart-desc">
-          <title id="paths-chart-title">Three ways to fit a model on device</title>
-          <desc id="paths-chart-desc">Vertical position shows illustrative model memory. A native tiny model starts below the device limit. A mid-size model and a larger robot model shrink to the same tiny footprint. A stronger glow represents the goal of retaining more capability.</desc>
-          <defs>
-            <radialGradient id="paths-aura"><stop stop-color="#afbcff" stop-opacity=".78"/><stop offset=".26" stop-color="#8098ff" stop-opacity=".53"/><stop offset=".57" stop-color="#546ce8" stop-opacity=".20"/><stop offset="1" stop-color="#4358ac" stop-opacity="0"/></radialGradient>
-            <linearGradient id="paths-face-top" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#d4dfff"/><stop offset="1" stop-color="#8397d8"/></linearGradient>
-            <path id="paths-mesh" d="M3.5 -20.2l-21 11M-3.5 -20.2l21 11M-17.5 -9.2l0 23M-21 -7.2l21 11M17.5 -9.2l0 23M21 -7.2l-21 11M7 -18.3l-21 11M-7 -18.3l21 11M-14 -7.3l0 23M-21 -3.3l21 11M14 -7.3l0 23M21 -3.3l-21 11M10.5 -16.5l-21 11M-10.5 -16.5l21 11M-10.5 -5.5l0 23M-21 0.5l21 11M10.5 -5.5l0 23M21 0.5l-21 11M14 -14.7l-21 11M-14 -14.7l21 11M-7 -3.7l0 23M-21 4.3l21 11M7 -3.7l0 23M21 4.3l-21 11M17.5 -12.8l-21 11M-17.5 -12.8l21 11M-3.5 -1.8l0 23M-21 8.2l21 11M3.5 -1.8l0 23M21 8.2l-21 11"/>
-            <g id="paths-shell" fill="none" stroke="currentColor" stroke-linejoin="round">
-              <path d="M0 -22 21 -11 21 12 0 23 -21 12 -21 -11Z M-21 -11 0 0 21 -11M0 0V23" stroke-width=".6"/>
-              <use href="#paths-mesh" stroke-width=".25" opacity=".66"/>
-            </g>
-            <g id="paths-core" stroke-linejoin="round">
-              <path d="M0 -22 21 -11 0 0 -21 -11Z" fill="url(#paths-face-top)"/>
-              <path d="M-21 -11 0 0 0 23 -21 12Z" fill="currentColor" fill-opacity=".65"/>
-              <path d="M21 -11 0 0 0 23 21 12Z" fill="currentColor" fill-opacity=".31"/>
-              <use href="#paths-mesh" fill="none" stroke="#0a1023" stroke-width=".7" opacity=".65"/>
-              <path d="M0 -22 21 -11 21 12 0 23 -21 12 -21 -11Z M-21 -11 0 0 21 -11 M0 0V23" stroke="currentColor" stroke-width=".9" fill="none"/>
-            </g>
-          </defs>
-          <text class="paths-axis-label" x="0" y="15">MODEL MEMORY</text>
-          <path d="M12 334V36M7 42l5 -7 5 7" fill="none" stroke="#64728d" stroke-width="1.25"/>
-          <path d="M12 334H1472" fill="none" stroke="#303747"/>
-          <path d="M12 244H1472" stroke="#8292be" stroke-width="1.4" stroke-dasharray="5 7" fill="none"/>
-          <text class="paths-limit-label" x="29" y="232">ON-DEVICE MEMORY LIMIT</text>
-              <g transform="translate(333 298)" class="paths-tiny">
-                <ellipse cy="23" rx="32" ry="7" fill="none" stroke="#323b4c"/>
-                <use href="#paths-core"/>
-              </g>
-              <g transform="translate(798 298)" class="paths-medium">
-                <path d="M0 -119V-27" fill="none" stroke="#465677" stroke-width="1.4" stroke-dasharray="3 6"/>
-                <g transform="translate(0 -139) scale(1.85)" class="paths-start medium"><use href="#paths-shell"/></g>
-                <g class="paths-glow" style="--glow:.53">
-                  <ellipse rx="69" ry="34" fill="url(#paths-aura)"/>
-                  <ellipse cy="23" rx="39" ry="8" stroke="currentColor" stroke-opacity=".3" fill="none"/>
-                </g>
-                <g class="paths-moving"><use href="#paths-core"/></g>
-              </g>
-              <g transform="translate(1262 298)" class="paths-large">
-                <path d="M0 -200V-27" fill="none" stroke="#586ea4" stroke-width="1.4" stroke-dasharray="3 6"/>
-                <g transform="translate(0 -220) scale(2.85)" class="paths-start large"><use href="#paths-shell"/></g>
-                <g class="paths-glow" >
-                  <ellipse rx="109" ry="49" fill="url(#paths-aura)"/>
-                  <ellipse cy="23" rx="65" ry="13" stroke="currentColor" stroke-opacity=".3" fill="none"/>
-                </g>
-                <g class="paths-moving"><use href="#paths-core"/></g>
-              </g>
-        </svg>
-        <div class="paths-columns">
-          <article class="paths-column">
-            <h3>Train a tiny model</h3>
-            <p class="paths-description">Complex skills are hard to learn<br>with so little capacity.</p>
-            <p class="paths-makers"><a href="https://www.liquid.ai/blog/lfm2-5-350m-no-size-left-behind" target="_blank" rel="noopener noreferrer">Liquid AI</a> · <a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M" target="_blank" rel="noopener noreferrer">Hugging Face</a></p>
-          </article>
-          <article class="paths-column">
-            <h3>Compress a mid-size model</h3>
-            <p class="paths-description">Take a trained model and shrink it<br>to fit the device.</p>
-            <p class="paths-makers"><a href="https://prismml.com/news/prismml-expands-bonsai-2-family-with-2b-4b-and-9b-models-for-on-device-ai" target="_blank" rel="noopener noreferrer">PrismML</a> · <a href="https://www.nota.ai/netspresso" target="_blank" rel="noopener noreferrer">Nota AI</a> · <a href="https://docs.zetic.ai/" target="_blank" rel="noopener noreferrer">ZETIC</a></p>
-          </article>
-          <article class="paths-column">
-            <h3>Compress a large robot model</h3>
-            <p class="paths-description">Complex skills are easier to learn<br>with more capacity.</p>
-            <p class="paths-makers">Superfast Robotics</p>
-          </article>
+        <div class="paths-stage" role="img" aria-label="Illustrative memory footprints. A native tiny model starts within the on-device limit. A mid-size model and a larger robot model compress to the same footprint. The glow shows capability we aim to retain.">
+          <div class="paths-fit" aria-hidden="true"><span>ON-DEVICE LIMIT</span><i></i><i></i><i></i></div>
+          <img class="paths-poster" src="assets/model-paths-still.png" alt="" width="1472" height="406">
+          <canvas width="1472" height="406" aria-hidden="true"></canvas>
         </div>
-        <p class="paths-caption">Illustrative sizes. Glow represents the capability we aim to retain.</p>
+        <div class="paths-columns">
+          <article><h3>Tiny from scratch</h3><p class="paths-makers"><a href="https://www.liquid.ai/blog/lfm2-5-350m-no-size-left-behind" target="_blank" rel="noopener noreferrer">Liquid AI</a> · <a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M" target="_blank" rel="noopener noreferrer">Hugging Face</a></p></article>
+          <article><h3>Mid-size → tiny</h3><p class="paths-makers"><a href="https://prismml.com/news/prismml-expands-bonsai-2-family-with-2b-4b-and-9b-models-for-on-device-ai" target="_blank" rel="noopener noreferrer">PrismML</a> · <a href="https://www.nota.ai/netspresso" target="_blank" rel="noopener noreferrer">Nota AI</a> · <a href="https://docs.zetic.ai/" target="_blank" rel="noopener noreferrer">ZETIC</a></p></article>
+          <article><h3>Large → tiny</h3><p class="paths-makers">Superfast Robotics</p></article>
+        </div>
       </section>
 
       <section id="slide-10" aria-label="Slide 10" class="slide benchmark-slide benchmark-with-metrics" data-title="Extreme Compression + Speculative Decoding" aria-hidden="true" inert>
