@@ -51,7 +51,7 @@
   <link rel="stylesheet" href="seeddeck-v25-refinements.css">
   <link rel="stylesheet" href="seeddeck-v28.css">
   <link rel="stylesheet" href="seeddeck-v29.css">
-  <link rel="stylesheet" href="model-paths.css?v=33">
+  <link rel="stylesheet" href="model-paths.css?v=34">
   <script src="model-paths.js?v=33" defer></script>
 </head>
 <body>
@@ -138,32 +138,24 @@
       <section id="slide-9" aria-label="Slide 9" class="slide model-paths" data-title="Start larger. Deploy tiny." aria-hidden="true" inert>
         <p class="paths-kicker">OUR APPROACH</p>
         <h2 class="paths-title">Start larger. <em>Deploy tiny.</em></h2>
-        <div class="paths-stage" role="img" aria-label="Illustrative memory footprints. A native tiny model starts within the on-device limit. A mid-size model and a larger robot model compress to the same footprint. The glow shows capability we aim to retain.">
+        <div class="paths-stage" role="img" aria-label="Illustrative memory footprints. A native tiny model starts within the on-device limit. The medium and large models compress to the same tiny size.">
           <div class="paths-fit" aria-hidden="true"><span>ON-DEVICE LIMIT</span><i></i><i></i><i></i></div>
           <img class="paths-poster" src="assets/model-paths-still.png?v=32" alt="" width="1472" height="406">
           <canvas width="1472" height="406" aria-hidden="true"></canvas>
         </div>
         <div class="paths-columns">
           <article>
-            <div class="paths-metrics">
-              <p class="paths-size"><span class="paths-label">Size</span><strong>×1</strong></p>
-            </div>
+            <p class="paths-size"><span class="paths-label">Size</span><strong>×1</strong></p>
             <h3>Tiny from scratch</h3><p class="paths-learning">Hard to learn at this size</p>
             <p class="paths-makers"><a href="https://www.liquid.ai/blog/lfm2-5-350m-no-size-left-behind" target="_blank" rel="noopener noreferrer">Liquid AI</a> · <a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M" target="_blank" rel="noopener noreferrer">Hugging Face</a></p>
           </article>
           <article>
-            <div class="paths-metrics">
-              <p class="paths-size"><span class="paths-label">Size</span><strong><span class="paths-range">×10 → ×1</span><span class="paths-counter" aria-hidden="true">×<span data-size-start="10">10</span></span></strong></p>
-              <p class="paths-target"><span class="paths-label">Target</span>100% of mid-size model</p>
-            </div>
-            <h3>Mid-size → tiny</h3><p class="paths-learning">More room to learn</p>
+            <p class="paths-size"><span class="paths-label">Size</span><strong><span class="paths-range">×10 → ×1</span><span class="paths-counter" aria-hidden="true">×<span data-size-start="10">10</span></span></strong></p>
+            <h3>Medium → tiny</h3><p class="paths-learning">More room to learn</p>
             <p class="paths-makers"><a href="https://prismml.com/news/prismml-expands-bonsai-2-family-with-2b-4b-and-9b-models-for-on-device-ai" target="_blank" rel="noopener noreferrer">PrismML</a></p>
           </article>
           <article>
-            <div class="paths-metrics">
-              <p class="paths-size"><span class="paths-label">Size</span><strong><span class="paths-range">×100 → ×1</span><span class="paths-counter" aria-hidden="true">×<span data-size-start="100">100</span></span></strong></p>
-              <p class="paths-target"><span class="paths-label">Target</span>95% of large model</p>
-            </div>
+            <p class="paths-size"><span class="paths-label">Size</span><strong><span class="paths-range">×100 → ×1</span><span class="paths-counter" aria-hidden="true">×<span data-size-start="100">100</span></span></strong></p>
             <h3>Large → tiny</h3><p class="paths-learning">Easier to learn at scale</p>
             <p class="paths-makers">Superfast Robotics</p>
           </article>
