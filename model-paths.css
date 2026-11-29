@@ -1,0 +1,52 @@
+.model-paths .paths-kicker {
+  position:absolute; top:135px; left:64px;
+  font:500 15px/1.3 var(--font-label); letter-spacing:.12em; color:var(--accent);
+}
+.model-paths .paths-title {
+  position:absolute; top:173px; left:64px;
+  font:400 85px/1.04 var(--font-display); letter-spacing:-.043em;
+}
+.model-paths .paths-title em {font-style:italic;}
+.model-paths .paths-chart {position:absolute;top:275px;left:64px;width:1472px;height:348px;overflow:visible;}
+.model-paths .paths-axis-label,.model-paths .paths-limit-label {
+  font:500 13px var(--font-label);letter-spacing:.085em;fill:#a1adc7;
+}
+.model-paths .paths-limit-label {fill:#abbaff;}
+.model-paths .paths-start {color:#7287b5;opacity:.49;}
+.model-paths .paths-start.large {color:#90a2f5;opacity:.54;}
+.model-paths .paths-moving {transform:translateY(0) scale(1);transform-origin:0 0;}
+.model-paths .paths-medium {--travel:-139px;--start-scale:1.85;color:#aab8e2;}
+.model-paths .paths-large {--travel:-220px;--start-scale:2.85;color:#b9c6ff;}
+.model-paths .paths-tiny {color:#8994ac;}
+.model-paths .paths-glow {opacity:1;transform-origin:0 0;}
+.model-paths .paths-medium .paths-glow {opacity:.53;}
+.model-paths .paths-columns {
+  position:absolute;top:646px;left:187px;right:64px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:44px;
+}
+.model-paths .paths-column {padding-top:17px;border-top:1px solid #384259;}
+.model-paths .paths-column:last-child {border-color:#8495f2;}
+.model-paths .paths-column h3 {font:400 32px/1.12 var(--font-display);letter-spacing:-.025em;}
+.model-paths .paths-column:last-child h3 {color:#b5c1ff;}
+.model-paths .paths-description {margin:10px 0 0;max-width:390px;min-height:47px;color:#acb6cc;font:400 19px/1.32 var(--font-body);letter-spacing:-.018em;}
+.model-paths .paths-makers {margin-top:14px;color:#8899bb;font:500 15px/1.3 var(--font-body);}
+.model-paths .paths-makers a {text-decoration:none;border-bottom:1px solid #394862;}
+.model-paths .paths-makers a:hover {color:#c2ceff;}
+.model-paths .paths-column:last-child .paths-makers {color:#acbaff;}
+.model-paths .paths-caption {position:absolute;bottom:63px;left:64px;color:#8792a9;font:400 13px/1.25 var(--font-body);}
+.model-paths.is-active .paths-moving {animation:paths-compress 7.6s cubic-bezier(.55,.02,.22,1) infinite;}
+.model-paths.is-active .paths-glow {animation:paths-ignite 7.6s ease infinite;}
+@keyframes paths-compress {
+  0%,18% {transform:translateY(var(--travel)) scale(var(--start-scale));opacity:1;}
+  56%,87% {transform:translateY(0) scale(1);opacity:1;}
+  95% {transform:translateY(0) scale(1);opacity:0;}
+  96% {transform:translateY(var(--travel)) scale(var(--start-scale));opacity:0;}
+}
+@keyframes paths-ignite {
+  0%,27%,96%,100% {transform:scale(.55);opacity:0;}
+  59% {transform:scale(1.09);opacity:var(--glow,1);}
+  71%,86% {transform:scale(1);opacity:var(--glow,1);}
+}
+#deck.motion-paused .model-paths * {animation-play-state:paused!important;}
+@media (prefers-reduced-motion:reduce) {.model-paths .paths-chart * {animation:none!important;}}
+@media print {.model-paths .paths-chart * {animation:none!important;}}
