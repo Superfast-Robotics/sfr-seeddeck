@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="ask-slide.css?v=20261116-v16">
   <link rel="stylesheet" href="commercial-slide.css?v=20261119-v22">
   <link rel="stylesheet" href="evidence-annotation.css">
-  <link rel="stylesheet" href="jetson-brand.css">
+  <link rel="stylesheet" href="jetson-brand.css?v=35">
   <link rel="stylesheet" href="media-performance.css?v=20261110-smooth">
   <link rel="stylesheet" href="touch-navigation.css?v=20261110-touch">
   <link rel="stylesheet" href="security-copy.css?v=20261113-security">
@@ -45,14 +45,14 @@
   <link rel="stylesheet" href="landscape-charts.css?v=20261117-v18">
   <link rel="stylesheet" href="seed-growth.css?v=20261117-v18">
   <link rel="stylesheet" href="economics-v16.css?v=20261116-v16">
-  <link rel="stylesheet" href="benchmark-metrics.css?v=20261117-v18">
+  <link rel="stylesheet" href="benchmark-metrics.css?v=35">
   <link rel="stylesheet" href="seeddeck-v24.css">
   <link rel="stylesheet" href="seeddeck-v25-new.css?v=20261124-v26">
   <link rel="stylesheet" href="seeddeck-v25-refinements.css">
   <link rel="stylesheet" href="seeddeck-v28.css">
   <link rel="stylesheet" href="seeddeck-v29.css">
-  <link rel="stylesheet" href="model-paths.css?v=34">
-  <script src="model-paths.js?v=33" defer></script>
+  <link rel="stylesheet" href="model-paths.css?v=35">
+  <script src="model-paths.js?v=35" defer></script>
 </head>
 <body>
   <main id="viewport" aria-label="Superfast Robotics pitch presentation">
@@ -114,15 +114,24 @@
         <p class="qualifier">*NVIDIA module MSRP: $4,999 at 1,000+ units. Duty cycle depends on the robot and workload.</p>
       </section>
 
-      <section id="slide-7" aria-label="Slide 7" class="slide solution-slide" data-title="$1,000 compute. Continuous work." aria-hidden="true" inert>
-        <div class="solution-copy"><p class="eyebrow">OUR GOAL</p><h2>$1,000</h2><p class="price-caption jetson-hardware"><img class="nvidia-hardware-logo" src="assets/nvidia-logo-black.svg" alt="NVIDIA" width="112" height="21">Jetson Orin NX 16 GB compute module*</p><p class="solution-title">Built to keep<br>working.</p><p class="solution-detail">Intelligence, fully on board.</p></div>
+      <section id="slide-7" aria-label="Slide 7" class="slide solution-slide solution-v35" data-title="Under $1,000 in onboard compute" aria-hidden="true" inert>
+        <div class="solution-copy">
+          <p class="eyebrow">OUR GOAL / ONBOARD COMPUTE</p>
+          <h2 class="solution-price" aria-label="Under one thousand dollars"><span class="price-under"><span>UNDER</span><b aria-hidden="true">↓</b></span><span>$1,000</span></h2>
+          <div class="platform-rows">
+            <a href="https://developer.nvidia.com/embedded/faq" target="_blank" rel="noopener noreferrer"><img src="assets/nvidia-logo-black.svg" width="112" height="21" alt="NVIDIA"><span>Jetson Orin NX 16GB compute module</span></a>
+            <a href="https://www.qualcomm.com/internet-of-things/products/iq10-series/iq-10800" target="_blank" rel="noopener noreferrer"><img src="assets/qualcomm-logo.svg" width="112" height="21" alt="Qualcomm"><span>Dragonwing IQ10 robotics processor</span></a>
+          </div>
+          <p class="solution-title">Built to keep<br>working.</p>
+          <p class="solution-detail">Intelligence, fully on board.</p>
+        </div>
         <div class="onboard-animation" role="img" aria-label="Concept animation: a small onboard chip continuously processes signals">
           <p class="chip-overline">LOCAL INFERENCE</p>
           <div class="chip-scene"><div class="chip-shadow"></div><div class="chip-assembly"><div class="circuit-board"><div class="circuit-trace trace-1"></div><div class="circuit-trace trace-2"></div><div class="circuit-trace trace-3"></div><div class="circuit-trace trace-4"></div><div class="circuit-loop loop-1"></div><div class="circuit-loop loop-2"></div><div class="circuit-loop loop-3"></div><div class="chip-package"><div class="chip-pins pins-horizontal"></div><div class="chip-pins pins-vertical"></div><div class="chip-edge"></div><div class="chip-core"><img src="assets/shared/wordmark.png" alt=""><span>ON BOARD</span><i class="core-scan"></i></div></div></div></div></div>
           <div class="inference-pulse"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <p class="chip-caption">Small compute. Continuous inference.</p>
         </div>
-        <p class="qualifier">*Module MSRP: $999 at 1,000+ units. Continuous operation is the design goal.</p>
+        <p class="qualifier">Jetson Orin NX 16GB is $999 at 1,000+ units. Dragonwing IQ10 is a target platform.</p>
       </section>
 
       <section id="slide-8" aria-label="Slide 8" class="slide origin-slide" data-title="Founders' prior research — 100× smaller." aria-hidden="true" inert>
@@ -135,35 +144,35 @@
         </div>
       </section>
 
-      <section id="slide-9" aria-label="Slide 9" class="slide model-paths" data-title="Start larger. Deploy tiny." aria-hidden="true" inert>
+      <section id="slide-9" aria-label="Slide 9" class="slide model-paths" data-title="Start with a larger model. Deploy tiny." aria-hidden="true" inert>
         <p class="paths-kicker">OUR APPROACH</p>
-        <h2 class="paths-title">Start larger. <em>Deploy tiny.</em></h2>
+        <h2 class="paths-title">Start with a larger model.<br><em>Deploy tiny.</em></h2>
         <div class="paths-stage" role="img" aria-label="Illustrative memory footprints. A native tiny model starts within the on-device limit. The medium and large models compress to the same tiny size.">
-          <div class="paths-fit" aria-hidden="true"><span>ON-DEVICE LIMIT</span><i></i><i></i><i></i></div>
-          <img class="paths-poster" src="assets/model-paths-still.png?v=32" alt="" width="1472" height="406">
+          <div class="paths-fit" aria-hidden="true"><span>ON-DEVICE<br>MEMORY LIMIT</span><i></i><i></i><i></i></div>
+          <img class="paths-poster" src="assets/model-paths-still.png?v=35" alt="" width="1472" height="406">
           <canvas width="1472" height="406" aria-hidden="true"></canvas>
         </div>
         <div class="paths-columns">
           <article>
             <p class="paths-size"><span class="paths-label">Size</span><strong>×1</strong></p>
-            <h3>Tiny from scratch</h3><p class="paths-learning">Hard to learn at this size</p>
-            <p class="paths-makers"><a href="https://www.liquid.ai/blog/lfm2-5-350m-no-size-left-behind" target="_blank" rel="noopener noreferrer">Liquid AI</a> · <a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M" target="_blank" rel="noopener noreferrer">Hugging Face</a></p>
+            <h3 aria-label="Tiny from scratch to tiny deployment"><span class="paths-start" aria-hidden="true">Tiny from scratch</span><span class="paths-end" aria-hidden="true">Deploy tiny</span></h3><p class="paths-learning">Hard to learn at this size</p>
+            <p class="paths-makers"><a href="https://www.liquid.ai/blog/lfm2-5-350m-no-size-left-behind" target="_blank" rel="noopener noreferrer"><img class="paths-liquid" src="assets/liquid-logo.svg" alt="Liquid AI"></a><a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M" target="_blank" rel="noopener noreferrer"><img class="paths-hf" src="assets/huggingface-logo.svg" alt="">Hugging Face</a></p>
           </article>
           <article>
             <p class="paths-size"><span class="paths-label">Size</span><strong><span class="paths-range">×10 → ×1</span><span class="paths-counter" aria-hidden="true">×<span data-size-start="10">10</span></span></strong></p>
-            <h3>Medium → tiny</h3><p class="paths-learning">More room to learn</p>
-            <p class="paths-makers"><a href="https://prismml.com/news/prismml-expands-bonsai-2-family-with-2b-4b-and-9b-models-for-on-device-ai" target="_blank" rel="noopener noreferrer">PrismML</a></p>
+            <h3 aria-label="Medium open model to tiny deployment"><span class="paths-start" aria-hidden="true">Medium open model</span><span class="paths-end" aria-hidden="true">Deploy tiny</span></h3><p class="paths-learning">More room to learn</p>
+            <p class="paths-makers"><a href="https://prismml.com/news/prismml-expands-bonsai-2-family-with-2b-4b-and-9b-models-for-on-device-ai" target="_blank" rel="noopener noreferrer"><img class="paths-prism" src="assets/prismml-logo.svg" alt="PrismML"></a></p>
           </article>
           <article>
             <p class="paths-size"><span class="paths-label">Size</span><strong><span class="paths-range">×100 → ×1</span><span class="paths-counter" aria-hidden="true">×<span data-size-start="100">100</span></span></strong></p>
-            <h3>Large → tiny</h3><p class="paths-learning">Easier to learn at scale</p>
-            <p class="paths-makers">Superfast Robotics</p>
+            <h3 aria-label="Large from scratch to tiny deployment"><span class="paths-start" aria-hidden="true">Large from scratch</span><span class="paths-end" aria-hidden="true">Deploy tiny</span></h3><p class="paths-learning">Easier to learn at scale</p>
+            <p class="paths-makers"><img class="paths-superfast" src="assets/shared/wordmark.png" alt="Superfast Robotics"></p>
           </article>
         </div>
       </section>
 
-      <section id="slide-10" aria-label="Slide 10" class="slide benchmark-slide benchmark-with-metrics" data-title="Extreme Compression + Speculative Decoding" aria-hidden="true" inert>
-  <div class="benchmark-head"><p class="eyebrow">Extreme Compression + Speculative Decoding</p><h2>5<span>×</span> <em>faster</em></h2></div>
+      <section id="slide-10" aria-label="Slide 10" class="slide benchmark-slide benchmark-with-metrics" data-title="Evidence — 5× faster text generation" aria-hidden="true" inert>
+  <div class="benchmark-head"><p class="eyebrow">EVIDENCE / ON-DEVICE BENCHMARK</p><h2>5<span>×</span> <em>faster</em></h2><p class="benchmark-task">text generation on a phone</p></div>
   <div class="benchmark-metrics" role="img" aria-label="Extreme compression reduces the draft model from 1,070 to 30 megabytes while retaining 90.5 percent of decoding speedup.">
     <div aria-hidden="true">
       <p class="benchmark-metric-label">DRAFT MODEL</p>
@@ -177,7 +186,7 @@
     <div class="benchmark-column"><div class="company-logo logo-liquid"><img src="assets/liquid-logo.svg" alt="Liquid AI"></div><span class="benchmark-model">DSpark</span><strong>2× faster</strong><span class="comparison-note">At most ¼ the size</span></div>
     <div class="benchmark-column"><div class="company-logo logo-qualcomm"><img src="assets/qualcomm-logo.svg" alt="Qualcomm"></div><span class="benchmark-model">Eaglet</span><strong>1.5× faster</strong><span class="comparison-note">100MB</span></div>
   </div>
-  <p class="benchmark-metric-footnote">Galaxy S26 · batch 1 · Baseline speedup = 100%</p>
+  <p class="benchmark-metric-footnote">Speculative decoding · Galaxy S26 · batch 1 · Baseline speedup = 100%</p>
 </section>
 
       <section id="slide-11" aria-label="Slide 11" class="slide evidence-slide evidence-v29" data-title="160× compressed. Still working." aria-hidden="true" inert>

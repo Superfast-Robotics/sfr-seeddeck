@@ -12,9 +12,10 @@
   const models = [
     {x:232, lift:0, radius:28, spacing:2.8, light:0.09, tint:[157,168,193]},
     {x:736, lift:108, radius:73, spacing:6.8, light:0.47, tint:[156,173,225]},
-    {x:1240, lift:174, radius:108, spacing:11.6, light:1, tint:[146,163,255]}
+    {x:1240, lift:196, radius:108, spacing:11.6, light:1, tint:[146,163,255]}
   ];
-  const sizeCounters = [...slide.querySelectorAll('.paths-columns article')].map(article => {
+  const columns = slide.querySelector('.paths-columns');
+  const sizeCounters = [...columns.querySelectorAll('article')].map(article => {
     const element = article.querySelector('[data-size-start]');
     return element && {element, start:Number(element.dataset.sizeStart)};
   });
@@ -25,6 +26,7 @@
   const clamp = t => Math.max(0,Math.min(1,t));
   const color = (rgb,alpha) => 'rgba(' + rgb.join(',') + ',' + alpha + ')';
   let time = 0, last = null, frame = 0, ratio = 0;
+  let previousDeploy;
 
   function shape(vertices, fill, stroke, lineWidth) {
     context.beginPath();
@@ -126,8 +128,14 @@
       context.setTransform(dpi,0,0,dpi,0,0); ratio=dpi;
     }
     context.clearRect(0,0,width,height);
+    const phase=(seconds/4.8)%1;
+    // The captions settle on "Deploy tiny" when the last model reaches the on-device footprint.
+    const deploy=still ? 0 : smooth(clamp((phase-.42)/.06)) * (1-smooth(clamp((phase-.75)/.06)));
+    if (deploy!==previousDeploy) {
+      columns.style.setProperty('--deploy',deploy.toFixed(3));
+      previousDeploy=deploy;
+    }
     models.forEach((model,i) => {
-      const phase=(seconds/4.8)%1;
       // Hold the endpoints long enough to read the size before the next transition.
       const t=(i===0 || still) ? 1 :
         phase<.48 ? smooth(clamp((phase-.08)/.40)) : phase<.75 ? 1 : 1-smooth((phase-.75)/.25);

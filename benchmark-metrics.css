@@ -7,6 +7,9 @@
 .benchmark-metric-label {
   margin:0;font:500 12px/1.2 var(--font-label);letter-spacing:.12em;color:#8c98b2;
 }
+.benchmark-with-metrics .benchmark-task {
+  margin:5px 0 0;color:var(--ink);font:400 32px/1.2 var(--font-body);letter-spacing:-.035em;
+}
 .benchmark-metric-size { display:flex;align-items:baseline;gap:9px;margin:13px 0 0;white-space:nowrap; }
 .benchmark-metric-size strong {
   font:400 84px/1.03 var(--font-body);letter-spacing:-.065em;
