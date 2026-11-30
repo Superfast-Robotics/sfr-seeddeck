@@ -52,6 +52,7 @@
   <link rel="stylesheet" href="seeddeck-v28.css">
   <link rel="stylesheet" href="seeddeck-v29.css">
   <link rel="stylesheet" href="breakeven.css">
+  <link rel="stylesheet" href="model-loop.css">
   <link rel="stylesheet" href="model-paths.css?v=38">
   <script src="model-paths.js?v=36" defer></script>
 </head>
@@ -372,42 +373,78 @@
         <div class="capital-inflection"><span>SERIES A / M18</span><p>Compression-aware WAM / VLA <i>·</i> 3 paid turnkey partners <i>·</i> Open-harness data flywheel</p></div>
       </section>
 
-      <section id="slide-22" aria-label="Slide 22" class="slide appendix-slide appendix-d flywheel-v25 flywheel-v28 flywheel-v29" data-title="Appendix D — Two tracks. One flywheel." aria-hidden="true" inert>
+      <section id="slide-22" aria-label="Slide 22" class="slide appendix-slide model-loop-slide" data-title="Appendix D — How deployments improve the next model." aria-hidden="true" inert>
         <p class="appendix-tag">APPENDIX D / DEPLOYMENT</p>
-        <p class="v25-kicker">THE FLYWHEEL / DUAL-TRACK DEPLOYMENT</p>
-        <h2 class="v25-title">Two tracks. <em>One flywheel.</em></h2>
-        <div class="fw-tracks">
-          <article class="fw-track fw-builders">
-            <div class="fw-track-label"><span>TRACK 01 · BUILDERS</span><span>ANNUAL COMPANY REVENUE &lt; $10M</span></div>
-            <h3>Free open-source models</h3>
-            <p class="fw-offer">Low-cost monitoring &amp; eval harness</p>
-            <p class="fw-policy"><span class="fw-data-arrow" aria-hidden="true">↓</span><span>Collect training data with builder consent.</span></p>
-            <p class="fw-target">Builders · Integrators · Robotics Labs</p>
-          </article>
-          <article class="fw-track fw-enterprise">
-            <div class="fw-track-label"><span>TRACK 02 · ENTERPRISE</span><span>ANNUAL COMPANY REVENUE ≥ $10M</span></div>
-            <h3>License fee</h3>
-            <p class="fw-offer">On-prem fine-tuning<br>on customer data.</p>
-            <p class="fw-target">Tier-1 OEMs &amp; fleet operators</p>
-          </article>
-        </div>
+        <h2 class="headline">How deployments improve <em>the next model.</em></h2>
+        <div class="loop">
+          <figure aria-label="Deployment, opt-in collection and pretraining repeat with each model release.">
+            <svg class="paths" viewBox="0 0 1472 250" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="model-loop-glass" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+                  <stop stop-color="#354268"/><stop offset=".52" stop-color="#202944"/><stop offset="1" stop-color="#14192b"/>
+                </linearGradient>
+                <linearGradient id="model-loop-polished" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+                  <stop stop-color="#5a71bb"/><stop offset=".52" stop-color="#2c3c6b"/><stop offset="1" stop-color="#172544"/>
+                </linearGradient>
+                <filter id="model-loop-halo" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+                <marker id="model-loop-forward" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5 1 9" stroke="#90a1df" stroke-width="1.4"/></marker>
+                <marker id="model-loop-return" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L8 5 1 9" stroke="#8297d8" stroke-width="1.4"/></marker>
+                <path id="model-loop-cycle" d="M229 151H1243V43Q1243 22 1222 22H250Q229 22 229 43V151" pathLength="1000"/>
+                <mask id="model-loop-visible-links" maskUnits="userSpaceOnUse" x="0" y="0" width="1472" height="250">
+                  <path d="M320 151H623 M845 151H1146 M1243 77V43Q1243 22 1222 22H250Q229 22 229 43V78" stroke="white" stroke-width="16" fill="none"/>
+                </mask>
+              </defs>
+              <path class="return-track" d="M1243 77V43Q1243 22 1222 22H250Q229 22 229 43V78" marker-end="url(#model-loop-return)"/>
+              <path class="forward-track" d="M320 151H623" marker-end="url(#model-loop-forward)"/>
+              <path class="forward-track" d="M845 151H1146" marker-end="url(#model-loop-forward)"/>
+              <g mask="url(#model-loop-visible-links)"><use href="#model-loop-cycle" class="signal twin"/><use href="#model-loop-cycle" class="signal"/></g>
 
-        <div class="fw-loop" role="group" aria-label="Model improvement loop: distill open models, collect training data, pre-train compression-aware WAM and VLA, deploy improved models">
-          <p class="fw-loop-label">THE MODEL COMPOUNDING LOOP</p>
-          <svg class="fw-loop-lines" viewBox="0 0 1472 186" fill="none" aria-hidden="true">
-            <defs><marker id="fw-arrow-v25" viewBox="0 0 7 7" refX="5" refY="3.5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L5 3.5L1 6" stroke="#8194ff" stroke-width="1.1"/></marker></defs>
-            <path class="fw-forward-line" d="M0 44H1472" stroke="#334261"/>
-            <path d="M330 44H349M706 44H725M1082 44H1101" stroke="#8194ff" marker-end="url(#fw-arrow-v25)"/>
-            <path class="fw-return-line" d="M1458 60V145Q1458 162 1441 162H-1Q-18 162 -18 145V52" stroke="#6273b5" marker-end="url(#fw-arrow-v25)"/>
-            <path class="fw-return-glint" d="M1458 60V145Q1458 162 1441 162H-1Q-18 162 -18 145V52" stroke="#afbcff" stroke-width="2" pathLength="1000"/>
-          </svg>
-          <ol class="fw-stages">
-            <li><span>01</span><h4>Open-model<br>distillation</h4><p>GR00T 2.0 · Alpamayo</p></li>
-            <li><span>02</span><h4>Collect training<br>data</h4><p>Harness · simulation · human video</p></li>
-            <li class="fw-native"><span>03</span><h4>Compression-aware<br>WAM / VLA pre-training</h4><p>Train for compact on-device inference.</p></li>
-            <li><span>04</span><h4>Deploy improved<br>WAM / VLA</h4><p>Release. Measure. Improve again.</p></li>
+              <!-- Each plane represents a layer of the deployable model. -->
+              <g transform="translate(229 154)" stroke-linejoin="round" stroke-width="1.7">
+                <path d="M-71 11 0-26 71 11 0 49Z" fill="#131a2b" stroke="#65749c"/>
+                <path d="M-71-2 0-39 71-2 0 36Z" fill="#192239" stroke="#7d8eb8"/>
+                <path d="M-71-15 0-52 71-15 0 23Z" fill="url(#model-loop-glass)" stroke="#a1aed6"/>
+                <path d="m-23-13 22-11 22 11-22 12z" stroke="#b2bee3" fill="#293451"/>
+              </g>
+
+              <!-- Individual robot trajectories, with one run traced through time. -->
+              <g transform="translate(736 151)" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M-78 36C-46 36-44 26-24 9S5 1 21-20 54-33 78-37" stroke="#607097" stroke-width="1.6"/>
+                <path d="M-78 36C-51 35-62 14-34 1S7 10 27-18 56-18 78-37" stroke="#475779" stroke-width="1.5"/>
+                <path d="M-78 36C-46 37-46 46-20 24S-5-11 24-8 48-26 78-37" stroke="#5c70a0" stroke-width="1.7"/>
+                <path d="M-78 36C-48 37-45 18-27 14S-8 15 4 6C22-6 14-27 37-28S62-24 78-37" stroke="#7183b6" stroke-width="2"/>
+                <path class="robot-run" pathLength="100" d="M-78 36C-48 37-45 18-27 14S-8 15 4 6C22-6 14-27 37-28S62-24 78-37" stroke="#b8c4ff" stroke-width="3"/>
+                <circle cx="-78" cy="36" r="4" fill="#a0b1e9"/><circle cx="78" cy="-37" r="5.5" fill="#121a31" stroke="#adbfff" stroke-width="2"/>
+              </g>
+
+              <!-- The trained release uses the same model silhouette, now with a learned weight lattice. -->
+              <g transform="translate(1243 154)" stroke-linejoin="round" stroke-width="1.7">
+                <path d="M-71 11 0-26 71 11 0 49Z" fill="#151f3b" stroke="#657caf"/>
+                <path d="M-71-2 0-39 71-2 0 36Z" fill="#202e54" stroke="#8c9fe0"/>
+                <path d="M-71-15 0-52 71-15 0 23Z" fill="url(#model-loop-polished)" stroke="#b3c1ff"/>
+                <g transform="matrix(1 -.52 1 .52 0 -15)" stroke="#96a9eb" stroke-width=".95" opacity=".9">
+                  <path d="M-22-22H22V22H-22Z M-7-22V22 M7-22V22 M-22-7H22 M-22 7H22"/>
+                  <path d="M-22-22H-7V-7H-22Z M7-7H22V7H7Z M-7 7H7V22H-7Z" fill="#afbdff" stroke="none"/>
+                </g>
+              </g>
+            </svg>
+          </figure>
+          <ol class="stages">
+            <li><h3>Deploy open models</h3><p>Run open weights on the robot.</p></li>
+            <li><h3>Collect robot runs</h3><p>The harness collects training data<br>when builders opt in.</p></li>
+            <li><h3>Train the next model</h3><p>Compression-aware pretraining<br>for WAMs and VLAs.</p></li>
           </ol>
         </div>
+        <section class="offers" aria-label="Deployment options by annual company revenue">
+          <div>
+            <h3 class="offer-label">Builders <span>Annual company revenue &lt; $10M</span></h3>
+            <p class="offer-text">Low-cost monitoring &amp; eval harness</p>
+          </div>
+          <div>
+            <h3 class="offer-label">Enterprise <span>Annual company revenue ≥ $10M</span></h3>
+            <p class="offer-text">On-prem fine-tuning on customer data.</p>
+          </div>
+        </section>
       </section>
 
       <section id="slide-23" aria-label="Slide 23" class="slide appendix-slide accounts-slide" data-title="Appendix E — Target accounts" aria-hidden="true" inert>
