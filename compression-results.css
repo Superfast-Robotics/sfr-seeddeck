@@ -125,6 +125,11 @@
   .cr-summary .cr-score { display: block; position: relative; min-height: 0; padding: 15px 12px 17px; }
   .cr-summary .cr-score dt { font-size: clamp(22px, 5.6vw, 30px); }
   .cr-summary .cr-score dt > span { margin-top: 3px; font-size: 12px; }
+  .cr-summary .cr-baseline dt > span {
+    max-width: calc(100% - 90px);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
   .cr-summary .cr-score dd { display: block; }
   .cr-summary .cr-score dd strong { position: absolute; top: 20px; right: 12px; font-size: clamp(28px, 7.6vw, 40px); }
   .cr-summary .cr-result { position: absolute; top: 12px; right: 12px; gap: 2px; }
