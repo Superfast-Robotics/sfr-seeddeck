@@ -26,6 +26,15 @@
   padding-left:15px; border-left:1px solid #4d5670; color:#a2aec3; font-size:15px; letter-spacing:.07em;
 }
 .model-loop-slide .offer-text { margin:9px 0 0; color:#d3d9e5; font:400 26px/1.25 var(--font-body); letter-spacing:-.03em; }
+.model-loop-slide .future-option {
+  position:absolute; left:65px; right:65px; top:804px;
+  display:flex; align-items:baseline; gap:22px; margin:0;
+  font:400 21px/1.3 var(--font-body); color:#d3d9e5;
+}
+.model-loop-slide .future-option strong {
+  flex:none; color:#aebdff; font:500 16px/1.3 var(--font-label);
+  letter-spacing:.095em; text-transform:uppercase;
+}
 .model-loop-slide .return-track { stroke:#42548f; stroke-width:1.5; }
 .model-loop-slide .forward-track { stroke:#5c6c9f; stroke-width:1.5; }
 .model-loop-slide .signal { fill:none; stroke:#c5ceff; stroke-width:2.8; stroke-linecap:round; stroke-dasharray:32 968; }

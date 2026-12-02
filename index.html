@@ -50,8 +50,8 @@
   <link rel="stylesheet" href="seeddeck-v25-new.css?v=20261124-v26">
   <link rel="stylesheet" href="seeddeck-v25-refinements.css">
   <link rel="stylesheet" href="seeddeck-v28.css">
-  <link rel="stylesheet" href="seeddeck-v29.css">
-  <link rel="stylesheet" href="model-loop.css">
+  <link rel="stylesheet" href="seeddeck-v29.css?v=12m">
+  <link rel="stylesheet" href="model-loop.css?v=2">
   <link rel="stylesheet" href="model-paths.css?v=38">
   <script src="model-paths.js?v=36" defer></script>
 </head>
@@ -115,13 +115,13 @@
         <p class="qualifier">*NVIDIA module MSRP: $4,999 at 1,000+ units. Duty cycle depends on the robot and workload.</p>
       </section>
 
-      <section id="slide-7" aria-label="Slide 7" class="slide solution-slide solution-v35" data-title="Under $1,000 in onboard compute" aria-hidden="true" inert>
+      <section id="slide-7" aria-label="Slide 7" class="slide solution-slide solution-v35" data-title="Under $500 in onboard compute" aria-hidden="true" inert>
         <div class="solution-copy">
           <p class="eyebrow">OUR GOAL / ONBOARD COMPUTE</p>
-          <h2 class="solution-price" aria-label="Under one thousand dollars"><span class="price-under"><span>UNDER</span><b aria-hidden="true">↓</b></span><span>$1,000</span></h2>
+          <h2 class="solution-price" aria-label="Under five hundred dollars"><span class="price-under"><span>UNDER</span><b aria-hidden="true">↓</b></span><span>$500</span></h2>
           <div class="platform-rows">
-            <a href="https://developer.nvidia.com/embedded/faq" target="_blank" rel="noopener noreferrer"><img src="assets/nvidia-logo-black.svg" width="112" height="21" alt="NVIDIA"><span>Jetson Orin NX 16GB compute module</span></a>
             <a href="https://www.qualcomm.com/internet-of-things/products/iq10-series/iq-10800" target="_blank" rel="noopener noreferrer"><img src="assets/qualcomm-logo.svg" width="112" height="21" alt="Qualcomm"><span>Dragonwing IQ10 robotics processor</span></a>
+            <a href="https://developer.nvidia.com/embedded/faq" target="_blank" rel="noopener noreferrer"><img src="assets/nvidia-logo-black.svg" width="112" height="21" alt="NVIDIA"><span>Jetson Orin Nano 8GB compute module</span></a>
           </div>
           <p class="solution-title">Built to keep<br>working.</p>
           <p class="solution-detail">Intelligence, fully on board.</p>
@@ -132,7 +132,7 @@
           <div class="inference-pulse"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <p class="chip-caption">Small compute. Continuous inference.</p>
         </div>
-        <p class="qualifier">Jetson Orin NX 16GB is $999 at 1,000+ units. Dragonwing IQ10 is a target platform.</p>
+        <p class="qualifier">Dragonwing IQ10 is a target platform. Jetson Orin Nano 8GB is $399 at 1,000+ units.</p>
       </section>
 
       <section id="slide-8" aria-label="Slide 8" class="slide origin-slide" data-title="Founders' prior research — 100× smaller." aria-hidden="true" inert>
@@ -145,9 +145,9 @@
         </div>
       </section>
 
-      <section id="slide-9" aria-label="Slide 9" class="slide model-paths" data-title="Start with a larger model. Deploy tiny." aria-hidden="true" inert>
-        <p class="paths-kicker">OUR APPROACH</p>
-        <h2 class="paths-title">Start with a larger model.<br><em>Deploy tiny.</em></h2>
+      <section id="slide-9" aria-label="Slide 9" class="slide model-paths" data-title="Start with a pretrained model. Deploy tiny." aria-hidden="true" inert>
+        <p class="paths-kicker">OUR SEED-STAGE APPROACH</p>
+        <h2 class="paths-title">Start with a pretrained model.<br><em>Deploy tiny.</em></h2>
         <div class="paths-stage" role="img" aria-label="Illustrative memory footprints. A native tiny model starts within the on-device limit. The medium and large models compress to the same tiny size.">
           <div class="paths-fit" aria-hidden="true"><span>ON-DEVICE<br>MEMORY LIMIT</span><i></i><i></i><i></i></div>
           <img class="paths-poster" src="assets/model-paths-still.png?v=36" alt="" width="1472" height="406">
@@ -166,7 +166,7 @@
           </article>
           <article>
             <p class="paths-size"><span class="paths-label">Size</span><strong><span class="paths-range">×100 → ×1</span><span class="paths-counter" aria-hidden="true">×<span data-size-start="100">100</span></span></strong></p>
-            <h3 aria-label="Large from scratch to tiny deployment"><span class="paths-start" aria-hidden="true">Large from scratch</span><span class="paths-end" aria-hidden="true">Deploy tiny</span></h3><p class="paths-learning">Easier to train the model</p>
+            <h3 aria-label="Large pretrained model to tiny deployment"><span class="paths-start" aria-hidden="true">Large pretrained model</span><span class="paths-end" aria-hidden="true">Deploy tiny</span></h3><p class="paths-learning">Distill and fine-tune for the robot</p>
             <p class="paths-makers"><img class="paths-superfast" src="assets/shared/wordmark.png" alt="Superfast Robotics"></p>
           </article>
         </div>
@@ -208,7 +208,7 @@
         <h2 class="systems-title">The whole brain.<br><em>One small chip.</em></h2>
         <div class="systems-stack"><div><span>System 2</span><strong>VLM</strong></div><div><span>System 1</span><strong>VLA · WAM</strong></div><div><span>System 0</span><strong>Control</strong></div></div>
         <div class="system-bus" aria-hidden="true"></div>
-        <div class="orin-target"><span>ALL ON BOARD</span><strong>Edge AI chip</strong><p>Under $1,000</p><i aria-hidden="true"></i></div>
+        <div class="orin-target"><span>ALL ON BOARD</span><strong>Edge AI chip</strong><p>Under $500</p><i aria-hidden="true"></i></div>
         <div class="binary-chip-animation" role="img" aria-label="Concept animation of a binary inference chip"><div class="binary-chip-fallback" aria-hidden="true"><i></i><b>01</b></div></div>
         <div class="chip-roadmap-link" aria-hidden="true"><i></i><b></b></div>
         <div class="binary-target"><span class="eyebrow">NEXT</span><strong>Super-Efficient<br>Binary Inference<br>Chip</strong></div>
@@ -295,11 +295,11 @@
   <p class="ev-assumptions">Fleet expansion scenario. Annual averages assume AMR and robot-arm deployments lead. Revenue rounded.<br>Dual license: free for companies &lt;$10M revenue; enterprise tier above.</p>
 </section>
 
-      <section id="slide-17" aria-label="Slide 17" class="slide ask-slide ask-v25 ask-v29" data-title="The Ask — $16M" aria-hidden="true" inert>
+      <section id="slide-17" aria-label="Slide 17" class="slide ask-slide ask-v25 ask-v29" data-title="The Ask — $12M" aria-hidden="true" inert>
         <h2 class="slide-title">The Ask</h2>
-        <p class="ask-raise" aria-label="Raising sixteen million US dollars"><span>$</span>16M</p>
-        <div class="ask-funding" aria-label="Use of sixteen million dollars">
-          <div class="ask-fund" style="--fund-order:0"><i class="ask-fund-leader" aria-hidden="true"></i><p class="ask-fund-label">GPU compute</p><p class="ask-fund-detail">Distillation &amp;<br>compression-aware<br>WAM / VLA pre-training</p><p class="ask-fund-amount">$8M</p></div>
+        <p class="ask-raise" aria-label="Raising twelve million US dollars"><span>$</span>12M</p>
+        <div class="ask-funding" aria-label="Use of twelve million dollars">
+          <div class="ask-fund" style="--fund-order:0"><i class="ask-fund-leader" aria-hidden="true"></i><p class="ask-fund-label">GPU compute</p><p class="ask-fund-detail">Model distillation,<br>partner workloads<br>&amp; simulation</p><p class="ask-fund-amount">$4M</p></div>
           <div class="ask-fund" style="--fund-order:1"><i class="ask-fund-leader" aria-hidden="true"></i><p class="ask-fund-label">Team</p><p class="ask-fund-detail">US HQ · 4<br>Korea R&amp;D · 8</p><p class="ask-fund-amount">$4M</p></div>
           <div class="ask-fund" style="--fund-order:2"><i class="ask-fund-leader" aria-hidden="true"></i><p class="ask-fund-label">Hardware</p><p class="ask-fund-detail">Robots, sensors<br>&amp; test rigs</p><p class="ask-fund-amount">$2M</p></div>
           <div class="ask-fund" style="--fund-order:3"><i class="ask-fund-leader" aria-hidden="true"></i><p class="ask-fund-label">SG&amp;A</p><p class="ask-fund-detail">Office, travel<br>&amp; operations</p><p class="ask-fund-amount">$2M</p></div>
@@ -309,7 +309,7 @@
         <ol class="ask-timeline">
           <li><h3 class="ask-month">3 <span>months</span></h3><p class="ask-target">Distilled Open Stack</p><p class="ask-context">GR00T 2.0 + Alpamayo on Orin NX<br>&amp; harness release</p></li>
           <li><h3 class="ask-month">6 <span>months</span></h3><p class="ask-target">First paid production pilot</p><p class="ask-context">With a design partner</p></li>
-          <li><h3 class="ask-month">12 <span>months</span></h3><p class="ask-target"><span class="ask-model-goal">Compression-aware</span><br>WAM / VLA</p><p class="ask-context ask-context-accent">Pre-trained for on-device inference</p></li>
+          <li><h3 class="ask-month">12 <span>months</span></h3><p class="ask-target">Second customer deployment</p><p class="ask-context ask-context-accent">Reuse the stack from the first pilot.</p></li>
           <li><h3 class="ask-month">18 <span>months</span></h3><p class="ask-target">3 paid turnkey partners</p><p class="ask-context">Repeatable production deployment.</p></li>
         </ol>
       </section>
@@ -346,37 +346,37 @@
         <div class="security-chip-caption"><span>ON-DEVICE INTELLIGENCE</span><strong>Jetson Orin NX</strong></div>
       </section>
 
-      <section id="slide-21" aria-label="Slide 21" class="slide appendix-slide appendix-c capital-v25 capital-v29" data-title="Appendix C — $16M decomposed." aria-hidden="true" inert>
+      <section id="slide-21" aria-label="Slide 21" class="slide appendix-slide appendix-c capital-v25 capital-v29" data-title="Appendix C — $12M decomposed." aria-hidden="true" inert>
         <p class="appendix-tag">APPENDIX C / USE OF FUNDS</p>
         <p class="v25-kicker">CAPITAL ALLOCATION / 18-MONTH EXECUTION PLAN</p>
-        <h2 class="v25-title">$16M <em>decomposed.</em></h2>
-        <p class="v25-subtitle">Half into compact models. Half into shipping.</p>
+        <h2 class="v25-title">$12M <em>decomposed.</em></h2>
+        <p class="v25-subtitle">One third funds GPU compute to compress and test models for customer robots.</p>
 
         <div class="capital-grid">
           <article class="capital-compute">
-            <div class="capital-main-head"><div><p class="capital-category">01 / GPU COMPUTE</p><h3>$8<span>M</span></h3></div><p class="capital-half">50<span>%</span><small>OF THE ROUND</small></p></div>
-            <div class="capital-compute-bar" aria-label="GPU allocation: 2.5 million distillation, 4.5 million compression-aware WAM and VLA pre-training, 1 million simulation and evaluation"><i></i><i></i><i></i></div>
+            <div class="capital-main-head"><div><p class="capital-category">01 / GPU COMPUTE</p><h3>$4<span>M</span></h3></div><p class="capital-half" aria-label="One third of the round">⅓<small>OF THE ROUND</small></p></div>
+            <div class="capital-compute-bar" role="img" aria-label="GPU budget in US dollars: 2.5 million for distillation and quantization-aware training, 0.5 million for partner workload validation, and 1 million for simulation and compiler evaluation"><i></i><i></i><i></i></div>
             <div class="capital-workstreams">
               <div class="capital-workstream"><p class="capital-subamount">$2.5<span>M</span></p><div><div class="capital-work-head"><h4>Distillation + QAT</h4><span>M1–M6</span></div><p>GR00T 2.0, Alpamayo + partner VLA/WAM<br>for compact inference on Orin NX.</p></div></div>
-              <div class="capital-workstream capital-native"><p class="capital-subamount">$4.5<span>M</span></p><div><div class="capital-work-head"><h4>Compression-aware pre-training</h4><span>M6–M15</span></div><p>WAM / VLA on human video, simulation<br>+ consented deployment data.</p></div></div>
+              <div class="capital-workstream capital-native"><p class="capital-subamount">$0.5<span>M</span></p><div><div class="capital-work-head"><h4>Partner workload validation</h4><span>M6–M15</span></div><p>Measure latency and task success<br>on partner workloads.</p></div></div>
               <div class="capital-workstream"><p class="capital-subamount">$1.0<span>M</span></p><div><div class="capital-work-head"><h4>Sim2Real RL + compiler eval</h4><span>M1–M18</span></div><p>High-throughput rollouts.<br>Automated multi-chip verification.</p></div></div>
             </div>
           </article>
 
           <div class="capital-shipping">
-            <article class="capital-other capital-team"><header><div><p class="capital-category">02 / TEAM</p><h3>People who ship.</h3></div><p class="capital-amount">$4<span>M</span></p></header><div class="capital-detail-pair"><div><h4>US HQ · 4</h4><p>Enterprise GTM, FDE<br>&amp; systems.</p></div><div><h4>Korea R&amp;D · 8</h4><p>WAM / VLA pre-training, quantization /<br>compilers &amp; robotics control.</p></div></div></article>
+            <article class="capital-other capital-team"><header><div><p class="capital-category">02 / TEAM</p><h3>People who ship.</h3></div><p class="capital-amount">$4<span>M</span></p></header><div class="capital-detail-pair"><div><h4>US HQ · 4</h4><p>Enterprise GTM, FDE<br>&amp; systems.</p></div><div><h4>Korea R&amp;D · 8</h4><p>Distillation, quantization,<br>compilers &amp; robotics control.</p></div></div></article>
             <article class="capital-other capital-hardware"><header><div><p class="capital-category">03 / HARDWARE</p><h3>Test. Capture. Validate.</h3></div><p class="capital-amount">$2<span>M</span></p></header><div class="capital-detail-pair"><div><h4>Test rigs &amp; edge clusters</h4><p>AMR + bi-arm platforms.<br>Orin NX / Thor benchmark racks.</p></div><div><h4>Targeted data</h4><p>Low-cost handheld UMI capture<br>+ edge-case vendor sourcing.</p></div></div></article>
             <article class="capital-other capital-operations"><header><div><p class="capital-category">04 / SG&amp;A</p><h3>Operations &amp; runway.</h3></div><p class="capital-amount">$2<span>M</span></p></header><p class="capital-ops-detail">US-Korea corporate ops &amp; legal · SF &amp; Seoul hubs<br>On-site partner deployment.</p></article>
           </div>
         </div>
-        <div class="capital-inflection"><span>SERIES A / M18</span><p>Compression-aware WAM / VLA <i>·</i> 3 paid turnkey partners <i>·</i> Open-harness data flywheel</p></div>
+        <div class="capital-inflection"><span>SERIES A / M18</span><p>3 paid turnkey partners <i>·</i> Repeatable production deployment</p></div>
       </section>
 
       <section id="slide-22" aria-label="Slide 22" class="slide appendix-slide model-loop-slide" data-title="Appendix D — How deployments improve the next model." aria-hidden="true" inert>
         <p class="appendix-tag">APPENDIX D / DEPLOYMENT</p>
         <h2 class="headline">How deployments improve <em>the next model.</em></h2>
         <div class="loop">
-          <figure aria-label="Deployment, opt-in collection and pretraining repeat with each model release.">
+          <figure aria-label="Seed-stage cycle for deploying a compact model, collecting opt-in robot runs and fine-tuning the next release.">
             <svg class="paths" viewBox="0 0 1472 250" fill="none" aria-hidden="true">
               <defs>
                 <linearGradient id="model-loop-glass" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
@@ -429,9 +429,9 @@
             </svg>
           </figure>
           <ol class="stages">
-            <li><h3>Deploy open models</h3><p>Run open weights on the robot.</p></li>
+            <li><h3>Deploy compact models</h3><p>Distill existing models to run on the robot.</p></li>
             <li><h3>Collect robot runs</h3><p>The harness collects training data<br>when builders opt in.</p></li>
-            <li><h3>Train the next model</h3><p>Compression-aware pretraining<br>for WAMs and VLAs.</p></li>
+            <li><h3>Fine-tune and retest</h3><p>Adapt the model to the task and test<br>the new release on the robot.</p></li>
           </ol>
         </div>
         <section class="offers" aria-label="Deployment options by annual company revenue">
@@ -444,6 +444,7 @@
             <p class="offer-text">On-prem fine-tuning on customer data.</p>
           </div>
         </section>
+        <p class="future-option"><strong>Post-seed option</strong><span>If deployed models still fall short of customer needs after fine-tuning, we may pretrain our own WAM or VLA foundation model.</span></p>
       </section>
 
       <section id="slide-23" aria-label="Slide 23" class="slide appendix-slide accounts-slide" data-title="Appendix E — Target accounts" aria-hidden="true" inert>
