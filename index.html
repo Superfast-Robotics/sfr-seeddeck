@@ -53,6 +53,7 @@
   <link rel="stylesheet" href="seeddeck-v29.css?v=12m">
   <link rel="stylesheet" href="model-loop.css?v=2">
   <link rel="stylesheet" href="model-paths.css?v=38">
+  <link rel="stylesheet" href="compression-results.css?v=51">
   <script src="model-paths.js?v=36" defer></script>
 </head>
 <body>
@@ -190,7 +191,57 @@
   <p class="benchmark-metric-footnote">Speculative decoding · Galaxy S26 · batch 1 · Baseline speedup = 100%</p>
 </section>
 
-      <section id="slide-11" aria-label="Slide 11" class="slide evidence-slide evidence-v29" data-title="160× compressed. Still working." aria-hidden="true" inert>
+      <section id="slide-11" aria-label="Slide 11" class="slide compression-results" data-title="21.4× smaller GR00T N1.7" aria-hidden="true" inert>
+        <div class="cr-content">
+          <div class="cr-main">
+            <div>
+              <p class="cr-kicker">Robot policy compression</p>
+              <h2 class="cr-headline">21.4× <em>smaller.</em></h2>
+              <p class="cr-model">GR00T N1.7 <span>weights on disk</span></p>
+              <figure class="cr-weight" aria-label="GR00T N1.7 weights shrink from 6.91 gigabytes in BF16 to 322.2 megabytes after compression.">
+                <p class="cr-weight-label"><span>BF16</span><strong>6.91 GB</strong></p>
+                <div class="cr-track" aria-hidden="true"><i></i></div>
+                <p class="cr-weight-label"><span>Compressed</span><strong>322.2 MB</strong></p>
+                <div class="cr-track cr-track-compressed" aria-hidden="true"><i></i></div>
+              </figure>
+            </div>
+            <div>
+              <p class="cr-kicker">Superfast Robotics evaluation</p>
+              <h3 class="cr-heading">Task success in simulation</h3>
+              <table class="cr-table" aria-label="GR00T N1.7 task success before and after compression, evaluated by Superfast Robotics">
+                <colgroup><col><col><col></colgroup>
+                <thead><tr><th scope="col">Benchmark</th><th scope="col">BF16</th><th scope="col">Compressed</th></tr></thead>
+                <tbody>
+                  <tr>
+                    <th scope="row"><span class="cr-task">LIBERO-Plus</span><span class="cr-method">4 suites · ~2,400–2,600 variants each<br>1 rollout per variant</span></th>
+                    <td>79.8<small>%</small></td><td>75.4<small>%</small></td>
+                  </tr>
+                  <tr>
+                    <th scope="row"><span class="cr-task"><a href="https://github.com/NVlabs/G1-Factory/tree/81cf7909b13fe1a961aae9a4e457a5e786e4df8c" target="_blank" rel="noopener noreferrer">G1-Factory</a></span><span class="cr-method">9 tasks × 100 rollouts · seed 42</span></th>
+                    <td>75.1<small>%</small></td><td>72.3<small>%</small></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="cr-reference">
+            <div class="cr-reference-grid">
+              <div>
+                <p class="cr-kicker">Independent LIBERO-Plus comparison</p>
+                <h3 class="cr-heading">SmolVLA-LP</h3>
+                <p class="cr-method">LeRobot’s <a href="https://huggingface.co/lerobot/smolvla_libero_plus/blob/bb424c8a430f483a7e9aafb24a1a47f5c951eae5/model.safetensors" target="_blank" rel="noopener noreferrer">906.7 MB checkpoint</a> is 2.8× the size of ours.</p>
+              </div>
+              <div class="cr-reference-data">
+                <div><p class="cr-reference-name">Repaired prompts</p><p class="cr-reference-score">54.3<small>%</small></p></div>
+                <div><p class="cr-reference-name">Original prompts</p><p class="cr-reference-score">12.5<small>%</small></p></div>
+              </div>
+            </div>
+          </div>
+          <p class="cr-sources">SmolVLA-LP success rates are four-suite means from a separate evaluation of 10,030 paired variants. <a href="https://arxiv.org/html/2611.38676v1#A3.T24" target="_blank" rel="noopener noreferrer">Ide et al., Table 24</a></p>
+        </div>
+      </section>
+
+      <section id="slide-12" aria-label="Slide 12" class="slide evidence-slide evidence-v29" data-title="160× compressed. Still working." aria-hidden="true" inert>
         <div class="evidence-copy"><p class="eyebrow">Sub-1-bit World Action Model</p><h2><span class="evidence-metric">160<span>×</span></span><br><em>compressed.</em><br>Still working.</h2><p>UnifoLM-WLA-1.0<br>Jetson Orin NX · All inference on board</p><span class="evidence-definition">LM backbone weight representation vs. FP16</span></div>
         <div class="evidence-note" role="note" aria-label="We have an early signal.">
           <svg class="evidence-note-lines" viewBox="0 0 1600 900" fill="none" aria-hidden="true">
@@ -203,7 +254,7 @@
         <div class="evidence-video media-frame"><span class="source-speed-mask" aria-hidden="true"></span><video data-media="demo" data-playback-rate="1" data-autoplay muted loop playsinline preload="none"></video><button class="media-play" type="button" aria-label="Play or pause our robot demonstration">Ⅱ</button><p class="media-status" data-media-status hidden></p></div><p class="evidence-playback" aria-label="This video is playing at four times real-time speed"><strong>4×</strong><span>PLAYBACK SPEED</span></p>
       </section>
 
-      <section id="slide-12" aria-label="Slide 12" class="slide systems-slide" data-title="The whole brain. One small chip." aria-hidden="true" inert>
+      <section id="slide-13" aria-label="Slide 13" class="slide systems-slide" data-title="The whole brain. One small chip." aria-hidden="true" inert>
         <p class="eyebrow section-kicker">OUR GOAL</p>
         <h2 class="systems-title">The whole brain.<br><em>One small chip.</em></h2>
         <div class="systems-stack"><div><span>System 2</span><strong>VLM</strong></div><div><span>System 1</span><strong>VLA · WAM</strong></div><div><span>System 0</span><strong>Control</strong></div></div>
@@ -214,7 +265,7 @@
         <div class="binary-target"><span class="eyebrow">NEXT</span><strong>Super-Efficient<br>Binary Inference<br>Chip</strong></div>
       </section>
 
-      <section id="slide-13" aria-label="Slide 13" class="slide team-slide" data-title="Team" aria-hidden="true" inert>
+      <section id="slide-14" aria-label="Slide 14" class="slide team-slide" data-title="Team" aria-hidden="true" inert>
         <p class="eyebrow team-kicker">TEAM</p>
         <h2 class="team-heading motion-reveal">Four researchers who worked<br>together at <em>Samsung Research</em></h2>
         <div class="team-members">
@@ -237,7 +288,7 @@
         </div>
       </section>
 
-      <section id="slide-14" aria-label="Slide 14" class="slide growth-slide product-slide" data-title="Open the model. Own the deployment." aria-hidden="true" inert>
+      <section id="slide-15" aria-label="Slide 15" class="slide growth-slide product-slide" data-title="Open the model. Own the deployment." aria-hidden="true" inert>
   <p class="growth-kicker">THE BUSINESS / OPEN MODELS → PAID PRODUCTION</p>
   <h2 class="growth-title product-title">Open the model.<br><em>Own the deployment.</em></h2>
   <p class="product-intro">Builders start with open weights.<br>Enterprise fleets license the deployment stack.</p>
@@ -250,7 +301,7 @@
   </div>
 </section>
 
-      <section id="slide-15" aria-label="Slide 15" class="slide commercial-slide" data-title="One turnkey stack." aria-hidden="true" inert>
+      <section id="slide-16" aria-label="Slide 16" class="slide commercial-slide" data-title="One turnkey stack." aria-hidden="true" inert>
         <p class="commercial-kicker">DESIGN PARTNERS</p>
         <h2 class="commercial-title">One <em>turnkey stack.</em></h2>
         <p class="commercial-subtitle">Seed goal · 3 design partners (1 in Korea, 2 in the US)</p>
@@ -276,7 +327,7 @@
         <p class="commercial-next"><span>Next milestone:</span> First paid production pilot.<b class="stack-signal" aria-hidden="true"></b></p>
       </section>
 
-      <section id="slide-16" aria-label="Slide 16" class="slide growth-slide revenue-slide revenue-v16 revenue-v25 revenue-v29" data-title="Ship once. Scale with every fleet." aria-hidden="true" inert>
+      <section id="slide-17" aria-label="Slide 17" class="slide growth-slide revenue-slide revenue-v16 revenue-v25 revenue-v29" data-title="Ship once. Scale with every fleet." aria-hidden="true" inert>
   <p class="growth-kicker">THE REVENUE ENGINE</p>
   <h2 class="growth-title">Ship once. <em>Scale with every fleet.</em></h2>
   <p class="ev-pricing"><span>$1M</span> one-time model license <i aria-hidden="true">+</i> <span>$600</span> per device / year</p>
@@ -295,7 +346,7 @@
   <p class="ev-assumptions">Fleet expansion scenario. Annual averages assume AMR and robot-arm deployments lead. Revenue rounded.<br>Dual license: free for companies &lt;$10M revenue; enterprise tier above.</p>
 </section>
 
-      <section id="slide-17" aria-label="Slide 17" class="slide ask-slide ask-v25 ask-v29" data-title="The Ask — $12M" aria-hidden="true" inert>
+      <section id="slide-18" aria-label="Slide 18" class="slide ask-slide ask-v25 ask-v29" data-title="The Ask — $12M" aria-hidden="true" inert>
         <h2 class="slide-title">The Ask</h2>
         <p class="ask-raise" aria-label="Raising twelve million US dollars"><span>$</span>12M</p>
         <div class="ask-funding" aria-label="Use of twelve million dollars">
@@ -314,7 +365,7 @@
         </ol>
       </section>
 
-      <section id="slide-18" aria-label="Slide 18" class="slide closing-slide" data-title="Robot intelligence belongs on board" aria-hidden="true" inert>
+      <section id="slide-19" aria-label="Slide 19" class="slide closing-slide" data-title="Robot intelligence belongs on board" aria-hidden="true" inert>
         <div class="ambient closing-film"><video data-media="robot" data-autoplay muted loop playsinline preload="none"></video></div><div class="closing-shade"></div>
         <canvas class="cover-orbit cover-orbit-back" width="1080" height="650" aria-hidden="true"></canvas>
         <h2>Robot intelligence<br>belongs <em>on board.</em></h2>
@@ -323,7 +374,7 @@
         <a class="closing-site" href="https://superfastrobotics.com" target="_blank" rel="noopener">superfastrobotics.com</a>
       </section>
 
-      <section id="slide-19" aria-label="Slide 19" class="slide appendix-slide appendix-a landscape-slide landscape-score-slide landscape-v18" data-title="Appendix A — Intelligence is advancing fast" aria-hidden="true" inert>
+      <section id="slide-20" aria-label="Slide 20" class="slide appendix-slide appendix-a landscape-slide landscape-score-slide landscape-v18" data-title="Appendix A — Intelligence is advancing fast" aria-hidden="true" inert>
         <p class="appendix-tag">APPENDIX A / BENCHMARKS</p>
  <p class="landscape-kicker">THE ROBOT INTELLIGENCE FRONTIER</p>
  <h2 class="landscape-title">Intelligence is advancing <em>fast.</em></h2>
@@ -332,7 +383,7 @@
  <div class="landscape-sources"><a href="https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html" target="_blank" rel="noopener noreferrer">NVIDIA RoboLab ↗</a><span>·</span><a href="https://robodojo-benchmark.com/leaderboard?bench=sim" target="_blank" rel="noopener noreferrer">RoboDojo ↗</a><span>Scores: 16 Nov 2026 snapshot · Model sources: select a point</span></div>
 </section>
 
-      <section id="slide-20" aria-label="Slide 20" class="slide appendix-slide appendix-b security-slide" data-title="Appendix B — No network required." aria-hidden="true" inert>
+      <section id="slide-21" aria-label="Slide 21" class="slide appendix-slide appendix-b security-slide" data-title="Appendix B — No network required." aria-hidden="true" inert>
         <p class="appendix-tag">APPENDIX B / SECURITY VISION</p>
         <div class="security-copy">
           <p class="eyebrow security-kicker motion-reveal">OUR AMBITION</p>
@@ -346,7 +397,7 @@
         <div class="security-chip-caption"><span>ON-DEVICE INTELLIGENCE</span><strong>Jetson Orin NX</strong></div>
       </section>
 
-      <section id="slide-21" aria-label="Slide 21" class="slide appendix-slide appendix-c capital-v25 capital-v29" data-title="Appendix C — $12M decomposed." aria-hidden="true" inert>
+      <section id="slide-22" aria-label="Slide 22" class="slide appendix-slide appendix-c capital-v25 capital-v29" data-title="Appendix C — $12M decomposed." aria-hidden="true" inert>
         <p class="appendix-tag">APPENDIX C / USE OF FUNDS</p>
         <p class="v25-kicker">CAPITAL ALLOCATION / 18-MONTH EXECUTION PLAN</p>
         <h2 class="v25-title">$12M <em>decomposed.</em></h2>
@@ -372,7 +423,7 @@
         <div class="capital-inflection"><span>SERIES A / M18</span><p>3 paid turnkey partners <i>·</i> Repeatable production deployment</p></div>
       </section>
 
-      <section id="slide-22" aria-label="Slide 22" class="slide appendix-slide model-loop-slide" data-title="Appendix D — How deployments improve the next model." aria-hidden="true" inert>
+      <section id="slide-23" aria-label="Slide 23" class="slide appendix-slide model-loop-slide" data-title="Appendix D — How deployments improve the next model." aria-hidden="true" inert>
         <p class="appendix-tag">APPENDIX D / DEPLOYMENT</p>
         <h2 class="headline">How deployments improve <em>the next model.</em></h2>
         <div class="loop">
@@ -447,7 +498,7 @@
         <p class="future-option"><strong>Post-seed option</strong><span>If deployed models still fall short of customer needs after fine-tuning, we may pretrain our own WAM or VLA foundation model.</span></p>
       </section>
 
-      <section id="slide-23" aria-label="Slide 23" class="slide appendix-slide accounts-slide" data-title="Appendix E — Target accounts" aria-hidden="true" inert>
+      <section id="slide-24" aria-label="Slide 24" class="slide appendix-slide accounts-slide" data-title="Appendix E — Target accounts" aria-hidden="true" inert>
         <p class="appendix-tag">APPENDIX E / DESIGN PARTNERS</p>
         <h2 class="commercial-title">Target <em>accounts.</em></h2>
         <div class="target-directory">
@@ -496,7 +547,7 @@
       <footer class="deck-controls" aria-label="Presentation controls">
         <div class="control-tools"><button id="toggle-overview" type="button" title="Slide overview (O)" aria-label="Slide overview">▦</button><button id="toggle-motion" type="button" title="Pause or resume motion (P)" aria-label="Pause motion">Ⅱ</button><button id="fullscreen" type="button" title="Full screen (F)" aria-label="Full screen">⛶</button></div>
         <span class="control-hint">← → to navigate</span>
-        <div class="control-pagination"><button id="prev-slide" type="button" aria-label="Previous slide">←</button><span><span id="current-slide">01</span><span class="page-slash">/</span><span id="total-slides">23</span></span><button id="next-slide" type="button" aria-label="Next slide">→</button></div>
+        <div class="control-pagination"><button id="prev-slide" type="button" aria-label="Previous slide">←</button><span><span id="current-slide">01</span><span class="page-slash">/</span><span id="total-slides">24</span></span><button id="next-slide" type="button" aria-label="Next slide">→</button></div>
       </footer>
       <div class="progress-track" aria-hidden="true"><div id="progress-fill"></div></div>
     </div>
