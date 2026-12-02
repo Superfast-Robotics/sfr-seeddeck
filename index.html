@@ -53,7 +53,7 @@
   <link rel="stylesheet" href="seeddeck-v29.css?v=12m">
   <link rel="stylesheet" href="model-loop.css?v=2">
   <link rel="stylesheet" href="model-paths.css?v=38">
-  <link rel="stylesheet" href="compression-results.css?v=51">
+  <link rel="stylesheet" href="compression-results.css?v=52">
   <script src="model-paths.js?v=36" defer></script>
 </head>
 <body>
@@ -191,53 +191,40 @@
   <p class="benchmark-metric-footnote">Speculative decoding · Galaxy S26 · batch 1 · Baseline speedup = 100%</p>
 </section>
 
-      <section id="slide-11" aria-label="Slide 11" class="slide compression-results" data-title="21.4× smaller GR00T N1.7" aria-hidden="true" inert>
+      <section id="slide-11" aria-label="Slide 11" class="slide compression-results" data-title="GR00T vs. SmolVLA on LIBERO-Plus" aria-hidden="true" inert>
         <div class="cr-content">
-          <div class="cr-main">
+          <header class="cr-header">
             <div>
-              <p class="cr-kicker">Robot policy compression</p>
-              <h2 class="cr-headline">21.4× <em>smaller.</em></h2>
-              <p class="cr-model">GR00T N1.7 <span>weights on disk</span></p>
-              <figure class="cr-weight" aria-label="GR00T N1.7 weights shrink from 6.91 gigabytes in BF16 to 322.2 megabytes after compression.">
-                <p class="cr-weight-label"><span>BF16</span><strong>6.91 GB</strong></p>
-                <div class="cr-track" aria-hidden="true"><i></i></div>
-                <p class="cr-weight-label"><span>Compressed</span><strong>322.2 MB</strong></p>
-                <div class="cr-track cr-track-compressed" aria-hidden="true"><i></i></div>
-              </figure>
+              <p class="cr-kicker">LIBERO-Plus / Simulated task success</p>
+              <h2 class="cr-title">GR00T <em>vs.</em> SmolVLA</h2>
             </div>
-            <div>
-              <p class="cr-kicker">Superfast Robotics evaluation</p>
-              <h3 class="cr-heading">Task success in simulation</h3>
-              <table class="cr-table" aria-label="GR00T N1.7 task success before and after compression, evaluated by Superfast Robotics">
-                <colgroup><col><col><col></colgroup>
-                <thead><tr><th scope="col">Benchmark</th><th scope="col">BF16</th><th scope="col">Compressed</th></tr></thead>
-                <tbody>
-                  <tr>
-                    <th scope="row"><span class="cr-task">LIBERO-Plus</span><span class="cr-method">4 suites · ~2,400–2,600 variants each<br>1 rollout per variant</span></th>
-                    <td>79.8<small>%</small></td><td>75.4<small>%</small></td>
-                  </tr>
-                  <tr>
-                    <th scope="row"><span class="cr-task"><a href="https://github.com/NVlabs/G1-Factory/tree/81cf7909b13fe1a961aae9a4e457a5e786e4df8c" target="_blank" rel="noopener noreferrer">G1-Factory</a></span><span class="cr-method">9 tasks × 100 rollouts · seed 42</span></th>
-                    <td>75.1<small>%</small></td><td>72.3<small>%</small></td>
-                  </tr>
-                </tbody>
-              </table>
+            <div class="cr-gap">
+              <strong>+25.2 <small>pts</small></strong>
+              <p>322 MB GR00T vs. SmolVLA<br>in reported average success</p>
             </div>
-          </div>
-          <div class="cr-reference">
-            <div class="cr-reference-grid">
-              <div>
-                <p class="cr-kicker">Independent LIBERO-Plus comparison</p>
-                <h3 class="cr-heading">SmolVLA-LP</h3>
-                <p class="cr-method">LeRobot’s <a href="https://huggingface.co/lerobot/smolvla_libero_plus/blob/bb424c8a430f483a7e9aafb24a1a47f5c951eae5/model.safetensors" target="_blank" rel="noopener noreferrer">906.7 MB checkpoint</a> is 2.8× the size of ours.</p>
-              </div>
-              <div class="cr-reference-data">
-                <div><p class="cr-reference-name">Repaired prompts</p><p class="cr-reference-score">54.3<small>%</small></p></div>
-                <div><p class="cr-reference-name">Original prompts</p><p class="cr-reference-score">12.5<small>%</small></p></div>
-              </div>
-            </div>
-          </div>
-          <p class="cr-sources">SmolVLA-LP success rates are four-suite means from a separate evaluation of 10,030 paired variants. <a href="https://arxiv.org/html/2611.38676v1#A3.T24" target="_blank" rel="noopener noreferrer">Ide et al., Table 24</a></p>
+          </header>
+          <table class="cr-table" aria-label="LIBERO-Plus success rates for two Superfast Robotics GR00T N1.7 models and the SmolVLA baseline reported by the ELMO authors">
+            <colgroup><col class="cr-model-col"><col span="4"><col class="cr-avg-col"></colgroup>
+            <thead><tr><th scope="col">Model</th><th scope="col">Spatial</th><th scope="col">Object</th><th scope="col">Goal</th><th scope="col">Long</th><th scope="col" class="cr-avg">Average</th></tr></thead>
+            <tbody>
+              <tr class="cr-lead">
+                <th scope="row"><strong>GR00T N1.7</strong><span>322 MB · Superfast Robotics</span></th>
+                <td>87.6%</td><td>79.0%</td><td>75.5%</td><td>59.4%</td><td class="cr-avg"><strong>75.4%</strong></td>
+              </tr>
+              <tr>
+                <th scope="row"><strong>GR00T N1.7</strong><span>479 MB · Superfast Robotics</span></th>
+                <td>90.5%</td><td>79.3%</td><td>75.7%</td><td>66.7%</td><td class="cr-avg"><strong>78.0%</strong></td>
+              </tr>
+              <tr class="cr-reference">
+                <th scope="row"><strong class="cr-hf-model"><img src="assets/huggingface-logo.svg" width="95" height="88" alt="Hugging Face">SmolVLA</strong><span>ELMO study baseline</span></th>
+                <td>56.4%</td><td>56.1%</td><td>51.7%</td><td>36.9%</td><td class="cr-avg"><strong>50.2%</strong><small> ± 0.8 pts</small></td>
+              </tr>
+            </tbody>
+          </table>
+          <footer class="cr-method">
+            <p>GR00T: Superfast Robotics runs, averaged across four suites.</p>
+            <p>SmolVLA: ELMO authors’ evaluation, pooled over 10,030 variants. ± denotes standard error across three training seeds. <a href="https://arxiv.org/html/2611.34741v1#S4.SS4.tab1" target="_blank" rel="noopener noreferrer">Table 1 ↗</a></p>
+          </footer>
         </div>
       </section>
 
@@ -360,7 +347,7 @@
         <ol class="ask-timeline">
           <li><h3 class="ask-month">3 <span>months</span></h3><p class="ask-target">Distilled Open Stack</p><p class="ask-context">GR00T 2.0 + Alpamayo on Orin NX<br>&amp; harness release</p></li>
           <li><h3 class="ask-month">6 <span>months</span></h3><p class="ask-target">First paid production pilot</p><p class="ask-context">With a design partner</p></li>
-          <li><h3 class="ask-month">12 <span>months</span></h3><p class="ask-target">Second customer deployment</p><p class="ask-context ask-context-accent">Reuse the stack from the first pilot.</p></li>
+          <li><h3 class="ask-month">12 <span>months</span></h3><p class="ask-target">Release a VLM with distilled spatial intelligence</p><p class="ask-context ask-context-accent">Deploy the pilot stack to a second customer.</p></li>
           <li><h3 class="ask-month">18 <span>months</span></h3><p class="ask-target">3 paid turnkey partners</p><p class="ask-context">Repeatable production deployment.</p></li>
         </ol>
       </section>
