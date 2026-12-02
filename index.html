@@ -216,7 +216,7 @@
               <dd><span class="cr-track" aria-hidden="true" style="--score:78%"><i class="cr-marker"></i></span><span class="cr-result"><strong>78.0%</strong><small aria-label="1.8 percentage points below BF16">−1.8 pts</small></span></dd>
             </div>
             <div class="cr-score cr-baseline">
-              <dt><strong class="cr-hf-model"><img src="assets/huggingface-logo.svg" width="95" height="88" alt="Hugging Face">SmolVLA</strong><span>ELMO study baseline</span></dt>
+              <dt><strong class="cr-hf-model"><img src="assets/huggingface-logo.svg" width="95" height="88" alt="Hugging Face">SmolVLA</strong><span>≈900 MB (BF16 est.) · ELMO baseline</span></dt>
               <dd><span class="cr-track" aria-hidden="true" style="--score:50.2%"><i class="cr-marker"></i></span><strong>50.2%</strong></dd>
             </div>
           </dl>
@@ -556,7 +556,7 @@
           </table>
           <footer class="cr-notes">
             <div><h3>Superfast Robotics</h3><p>One trial per variant across seven perturbation types (~2,400–2,600 per suite). The reported average weights each suite equally. The 322.2 and 478.8 MB files use 0.75 and 1.11 effective bits per weight, respectively.</p></div>
-            <div><h3>SmolVLA · <a href="https://arxiv.org/html/2611.34741v1#S4.SS4.tab1" target="_blank" rel="noopener noreferrer">ELMO Table 1 ↗</a></h3><p>The authors trained on clean LIBERO and pooled 10,030 variants per seed. They removed filename metadata from instructions and kept the language variants. The mean across three training seeds was 50.2% ± 0.8 points (standard error).</p></div>
+            <div><h3>SmolVLA · <a href="https://arxiv.org/html/2611.34741v1#S4.SS4.tab1" target="_blank" rel="noopener noreferrer">ELMO Table 1 ↗</a></h3><p>The authors trained on clean LIBERO and pooled 10,030 variants per seed with cleaned instructions. The mean across three seeds was 50.2% ± 0.8 points (standard error). The ≈900 MB BF16 estimate uses <a href="https://huggingface.co/blog/smolvla" target="_blank" rel="noopener noreferrer">450M parameters</a> at two bytes per weight.</p></div>
           </footer>
         </div>
       </section>
