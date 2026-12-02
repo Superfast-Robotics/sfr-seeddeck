@@ -6,7 +6,7 @@
   window.SFRMotion.register({
     slideId: document.querySelector('.security-slide')?.id,
     host:'.security-visual',
-    label:'Concept: on-device intelligence continues inside an encrypted boundary after an external network link disconnects.',
+    label:'On-device inference continues after the robot disconnects from the external network.',
     build(T,width,height) {
       const scene=new T.Scene();
       const camera=new T.OrthographicCamera(-3.02*width/height,3.02*width/height,3.02,-3.02,.1,50);

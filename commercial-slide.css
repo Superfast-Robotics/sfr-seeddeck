@@ -54,10 +54,10 @@
 @media print {.commercial-slide * {animation:none!important;}}
 
 .accounts-slide .commercial-title {top:164px;}
-.target-directory {position:absolute;left:64px;right:64px;top:307px;}
+.target-directory {position:absolute;left:64px;right:64px;top:290px;}
 .target-row {
   display:grid;grid-template-columns:145px 209px minmax(0,1fr);gap:18px;align-items:center;
-  min-height:105px;
+  min-height:99px;
 }
 .target-division {border-top:1px solid #47516c;}
 .target-row:not(.target-division) h3,
@@ -78,4 +78,7 @@
 .target-logos .account-logo {width:100%;height:50px;}
 .target-logos img {width:90%;height:39px;}
 .target-logos .mark-mir img {filter:brightness(1.35);}
+.target-logos .mark-honda img {width:90%;filter:brightness(1.28);}
+.target-logos .mark-toyota img {width:85%;}
+.target-logos .mark-waymo img {width:80%;}
 .target-logos .mark-doosan img,.target-logos .mark-omron img {filter:brightness(1.65);}

@@ -21,12 +21,12 @@
   <link rel="stylesheet" href="cover-orbit.css">
   <link rel="stylesheet" href="team-slide.css">
   <link rel="stylesheet" href="ask-slide.css?v=20261116-v16">
-  <link rel="stylesheet" href="commercial-slide.css?v=43">
+  <link rel="stylesheet" href="commercial-slide.css?v=54">
   <link rel="stylesheet" href="evidence-annotation.css">
   <link rel="stylesheet" href="jetson-brand.css?v=35">
   <link rel="stylesheet" href="media-performance.css?v=20261110-smooth">
   <link rel="stylesheet" href="touch-navigation.css?v=20261110-touch">
-  <link rel="stylesheet" href="security-copy.css?v=20261113-security">
+  <link rel="stylesheet" href="security-copy.css?v=54">
   <link rel="stylesheet" href="security-slide.css?v=20261113-security">
   <script src="media.js?v=20261110-trim" defer></script>
   <script src="pitch.js?v=20261110-no-notes" defer></script>
@@ -41,9 +41,9 @@
   <script src="motion-enhanced.js?v=20261116" defer></script>
   <script src="cover-orbit.js?v=20261110-smooth" defer></script>
   <script src="team-orbits.js?v=20261110-smooth" defer></script>
-  <script src="security-slide.js?v=20261116" defer></script>
+  <script src="security-slide.js?v=54" defer></script>
   <link rel="stylesheet" href="landscape-charts.css?v=20261117-v18">
-  <link rel="stylesheet" href="seed-growth.css?v=20261117-v18">
+  <link rel="stylesheet" href="seed-growth.css?v=54">
   <link rel="stylesheet" href="economics-v16.css?v=20261116-v16">
   <link rel="stylesheet" href="benchmark-metrics.css?v=35">
   <link rel="stylesheet" href="seeddeck-v24.css">
@@ -53,7 +53,7 @@
   <link rel="stylesheet" href="seeddeck-v29.css?v=12m">
   <link rel="stylesheet" href="model-loop.css?v=2">
   <link rel="stylesheet" href="model-paths.css?v=38">
-  <link rel="stylesheet" href="compression-results.css?v=53">
+  <link rel="stylesheet" href="compression-results.css?v=54">
   <script src="model-paths.js?v=36" defer></script>
 </head>
 <body>
@@ -186,7 +186,7 @@
   <div class="benchmark-logos">
     <div class="benchmark-column"><div class="company-logo"><img src="assets/google-logo.png" alt="Google"></div><span class="benchmark-model">Gemma 4 E2B MTP</span><strong>2.5× faster</strong><span class="comparison-note">75MB</span></div>
     <div class="benchmark-column"><div class="company-logo logo-liquid"><img src="assets/liquid-logo.svg" alt="Liquid AI"></div><span class="benchmark-model">DSpark</span><strong>2× faster</strong><span class="comparison-note">At most ¼ the size</span></div>
-    <div class="benchmark-column"><div class="company-logo logo-qualcomm"><img src="assets/qualcomm-logo.svg" alt="Qualcomm"></div><span class="benchmark-model">Eaglet</span><strong>1.5× faster</strong><span class="comparison-note">100MB</span></div>
+    <div class="benchmark-column"><div class="company-logo logo-qualcomm"><img src="assets/qualcomm-logo.svg" alt="Qualcomm"></div><span class="benchmark-model">Eaglet</span><strong>2× faster</strong><span class="comparison-note">100MB</span></div>
   </div>
   <p class="benchmark-metric-footnote">Speculative decoding · Galaxy S26 · batch 1 · Baseline speedup = 100%</p>
 </section>
@@ -205,16 +205,19 @@
           </header>
           <dl class="cr-scores" aria-label="Reported average task success">
             <div class="cr-score cr-lead">
-              <dt>GR00T N1.7 <span>322 MB · Superfast Robotics</span></dt>
-              <dd><i class="cr-track" aria-hidden="true" style="--score:75.4%"></i><strong>75.4%</strong></dd>
+              <dt>GR00T N1.7 <span>322 MB · <b>21× smaller</b></span></dt>
+              <dd>
+                <span class="cr-track" style="--score:75.4%"><span class="cr-bf16-label">Original GR00T N1.7 BF16 · <b>79.8%</b></span><i class="cr-marker" aria-hidden="true"></i></span>
+                <span class="cr-result"><strong>75.4%</strong><small aria-label="4.4 percentage points below BF16">−4.4 pts</small></span>
+              </dd>
             </div>
             <div class="cr-score">
-              <dt>GR00T N1.7 <span>479 MB · Superfast Robotics</span></dt>
-              <dd><i class="cr-track" aria-hidden="true" style="--score:78%"></i><strong>78.0%</strong></dd>
+              <dt>GR00T N1.7 <span>479 MB · <b>14× smaller</b></span></dt>
+              <dd><span class="cr-track" aria-hidden="true" style="--score:78%"><i class="cr-marker"></i></span><span class="cr-result"><strong>78.0%</strong><small aria-label="1.8 percentage points below BF16">−1.8 pts</small></span></dd>
             </div>
             <div class="cr-score cr-baseline">
               <dt><strong class="cr-hf-model"><img src="assets/huggingface-logo.svg" width="95" height="88" alt="Hugging Face">SmolVLA</strong><span>ELMO study baseline</span></dt>
-              <dd><i class="cr-track" aria-hidden="true" style="--score:50.2%"></i><strong>50.2%</strong></dd>
+              <dd><span class="cr-track" aria-hidden="true" style="--score:50.2%"><i class="cr-marker"></i></span><strong>50.2%</strong></dd>
             </div>
           </dl>
           <footer class="cr-method cr-summary-note">
@@ -242,7 +245,7 @@
         <h2 class="systems-title">The whole brain.<br><em>One small chip.</em></h2>
         <div class="systems-stack"><div><span>System 2</span><strong>VLM</strong></div><div><span>System 1</span><strong>VLA · WAM</strong></div><div><span>System 0</span><strong>Control</strong></div></div>
         <div class="system-bus" aria-hidden="true"></div>
-        <div class="orin-target"><span>ALL ON BOARD</span><strong>Edge AI chip</strong><p>Under $500</p><i aria-hidden="true"></i></div>
+        <div class="orin-target"><span>ALL ON BOARD</span><strong>Edge AI chip</strong><p>Total under $500</p><i aria-hidden="true"></i></div>
         <div class="binary-chip-animation" role="img" aria-label="Concept animation of a binary inference chip"><div class="binary-chip-fallback" aria-hidden="true"><i></i><b>01</b></div></div>
         <div class="chip-roadmap-link" aria-hidden="true"><i></i><b></b></div>
         <div class="binary-target"><span class="eyebrow">NEXT</span><strong>Super-Efficient<br>Binary Inference<br>Chip</strong></div>
@@ -280,11 +283,24 @@
     <article class="product-step"><span>01</span><h3>Open models</h3><p>Open weights + deployment harness.</p></article>
     <article class="product-step"><span>02</span><h3>Fine-tuning</h3><p>On-prem adaptation on your data.</p></article>
     <article class="product-step"><span>03</span><h3>Compiler</h3><p>Optimize for your chip.</p></article>
-    <article class="product-step"><span>04</span><h3>Runtime + support</h3><p>Deploy at fleet scale.</p></article>
+    <article class="product-step"><span>04</span><h3>Runtime + Validation + support</h3><p>Deploy at fleet scale.</p></article>
   </div>
 </section>
 
-      <section id="slide-16" aria-label="Slide 16" class="slide commercial-slide" data-title="One turnkey stack." aria-hidden="true" inert>
+      <section id="slide-16" aria-label="Slide 16" class="slide security-slide" data-title="Data Sovereignty" aria-hidden="true" inert>
+        <div class="security-copy">
+          <p class="eyebrow security-kicker motion-reveal">DATA SOVEREIGNTY</p>
+          <h2 class="security-title motion-reveal" style="--enter-delay:.12s">No network<br><em>required.</em></h2>
+          <div class="security-principles">
+            <div class="security-principle motion-reveal" style="--enter-delay:.32s"><span class="security-number">01</span><div><h3>Onboard inference.</h3><p>The robot can act without a cloud response.</p></div></div>
+            <div class="security-principle motion-reveal" style="--enter-delay:.43s"><span class="security-number">02</span><div><h3>Your Data is safe.</h3><p>Sensor data can stay on the robot during inference.</p></div></div>
+          </div>
+        </div>
+        <div class="security-visual" role="img" aria-label="On-device inference continues when the external network disconnects"><div class="security-fallback" aria-hidden="true"><i></i><b>NX</b><span>✦</span></div></div>
+        <div class="security-chip-caption"><span>ON-DEVICE INTELLIGENCE</span><strong>Jetson Orin NX</strong></div>
+      </section>
+
+      <section id="slide-17" aria-label="Slide 17" class="slide commercial-slide" data-title="One turnkey stack." aria-hidden="true" inert>
         <p class="commercial-kicker">DESIGN PARTNERS</p>
         <h2 class="commercial-title">One <em>turnkey stack.</em></h2>
         <p class="commercial-subtitle">Seed goal · 3 design partners (1 in Korea, 2 in the US)</p>
@@ -310,7 +326,7 @@
         <p class="commercial-next"><span>Next milestone:</span> First paid production pilot.<b class="stack-signal" aria-hidden="true"></b></p>
       </section>
 
-      <section id="slide-17" aria-label="Slide 17" class="slide growth-slide revenue-slide revenue-v16 revenue-v25 revenue-v29" data-title="Ship once. Scale with every fleet." aria-hidden="true" inert>
+      <section id="slide-18" aria-label="Slide 18" class="slide growth-slide revenue-slide revenue-v16 revenue-v25 revenue-v29" data-title="Ship once. Scale with every fleet." aria-hidden="true" inert>
   <p class="growth-kicker">THE REVENUE ENGINE</p>
   <h2 class="growth-title">Ship once. <em>Scale with every fleet.</em></h2>
   <p class="ev-pricing"><span>$1M</span> one-time model license <i aria-hidden="true">+</i> <span>$600</span> per device / year</p>
@@ -329,7 +345,7 @@
   <p class="ev-assumptions">Fleet expansion scenario. Annual averages assume AMR and robot-arm deployments lead. Revenue rounded.<br>Dual license: free for companies &lt;$10M revenue; enterprise tier above.</p>
 </section>
 
-      <section id="slide-18" aria-label="Slide 18" class="slide ask-slide ask-v25 ask-v29" data-title="The Ask — $12M" aria-hidden="true" inert>
+      <section id="slide-19" aria-label="Slide 19" class="slide ask-slide ask-v25 ask-v29" data-title="The Ask — $12M" aria-hidden="true" inert>
         <h2 class="slide-title">The Ask</h2>
         <p class="ask-raise" aria-label="Raising twelve million US dollars"><span>$</span>12M</p>
         <div class="ask-funding" aria-label="Use of twelve million dollars">
@@ -348,7 +364,7 @@
         </ol>
       </section>
 
-      <section id="slide-19" aria-label="Slide 19" class="slide closing-slide" data-title="Robot intelligence belongs on board" aria-hidden="true" inert>
+      <section id="slide-20" aria-label="Slide 20" class="slide closing-slide" data-title="Robot intelligence belongs on board" aria-hidden="true" inert>
         <div class="ambient closing-film"><video data-media="robot" data-autoplay muted loop playsinline preload="none"></video></div><div class="closing-shade"></div>
         <canvas class="cover-orbit cover-orbit-back" width="1080" height="650" aria-hidden="true"></canvas>
         <h2>Robot intelligence<br>belongs <em>on board.</em></h2>
@@ -357,7 +373,7 @@
         <a class="closing-site" href="https://superfastrobotics.com" target="_blank" rel="noopener">superfastrobotics.com</a>
       </section>
 
-      <section id="slide-20" aria-label="Slide 20" class="slide appendix-slide appendix-a landscape-slide landscape-score-slide landscape-v18" data-title="Appendix A — Intelligence is advancing fast" aria-hidden="true" inert>
+      <section id="slide-21" aria-label="Slide 21" class="slide appendix-slide appendix-a landscape-slide landscape-score-slide landscape-v18" data-title="Appendix A — Intelligence is advancing fast" aria-hidden="true" inert>
         <p class="appendix-tag">APPENDIX A / BENCHMARKS</p>
  <p class="landscape-kicker">THE ROBOT INTELLIGENCE FRONTIER</p>
  <h2 class="landscape-title">Intelligence is advancing <em>fast.</em></h2>
@@ -366,22 +382,8 @@
  <div class="landscape-sources"><a href="https://research.nvidia.com/labs/srl/projects/robolab/leaderboard.html" target="_blank" rel="noopener noreferrer">NVIDIA RoboLab ↗</a><span>·</span><a href="https://robodojo-benchmark.com/leaderboard?bench=sim" target="_blank" rel="noopener noreferrer">RoboDojo ↗</a><span>Scores: 16 Nov 2026 snapshot · Model sources: select a point</span></div>
 </section>
 
-      <section id="slide-21" aria-label="Slide 21" class="slide appendix-slide appendix-b security-slide" data-title="Appendix B — No network required." aria-hidden="true" inert>
-        <p class="appendix-tag">APPENDIX B / SECURITY VISION</p>
-        <div class="security-copy">
-          <p class="eyebrow security-kicker motion-reveal">OUR AMBITION</p>
-          <h2 class="security-title motion-reveal" style="--enter-delay:.12s">No network<br><em>required.</em></h2>
-          <div class="security-principles">
-            <div class="security-principle motion-reveal" style="--enter-delay:.32s"><span class="security-number">01</span><div><h3>Onboard inference.</h3><p>The robot can act without a cloud response.</p></div></div>
-            <div class="security-principle motion-reveal" style="--enter-delay:.43s"><span class="security-number">02</span><div><span class="security-next">NEXT</span><h3>Homomorphic encryption.</h3><p>Compute on encrypted data.</p></div></div>
-          </div>
-        </div>
-        <div class="security-visual" role="img" aria-label="Concept: on-device intelligence inside an encrypted boundary, disconnected from an external network"><div class="security-fallback" aria-hidden="true"><i></i><b>NX</b><span>✦</span></div></div>
-        <div class="security-chip-caption"><span>ON-DEVICE INTELLIGENCE</span><strong>Jetson Orin NX</strong></div>
-      </section>
-
-      <section id="slide-22" aria-label="Slide 22" class="slide appendix-slide appendix-c capital-v25 capital-v29" data-title="Appendix C — $12M decomposed." aria-hidden="true" inert>
-        <p class="appendix-tag">APPENDIX C / USE OF FUNDS</p>
+      <section id="slide-22" aria-label="Slide 22" class="slide appendix-slide appendix-b capital-v25 capital-v29" data-title="Appendix B — $12M decomposed." aria-hidden="true" inert>
+        <p class="appendix-tag">APPENDIX B / USE OF FUNDS</p>
         <p class="v25-kicker">CAPITAL ALLOCATION / 18-MONTH EXECUTION PLAN</p>
         <h2 class="v25-title">$12M <em>decomposed.</em></h2>
         <p class="v25-subtitle">One third funds GPU compute to compress and test models for customer robots.</p>
@@ -406,8 +408,8 @@
         <div class="capital-inflection"><span>SERIES A / M18</span><p>3 paid turnkey partners <i>·</i> Repeatable production deployment</p></div>
       </section>
 
-      <section id="slide-23" aria-label="Slide 23" class="slide appendix-slide model-loop-slide" data-title="Appendix D — How deployments improve the next model." aria-hidden="true" inert>
-        <p class="appendix-tag">APPENDIX D / DEPLOYMENT</p>
+      <section id="slide-23" aria-label="Slide 23" class="slide appendix-slide model-loop-slide" data-title="Appendix C — How deployments improve the next model." aria-hidden="true" inert>
+        <p class="appendix-tag">APPENDIX C / DEPLOYMENT</p>
         <h2 class="headline">How deployments improve <em>the next model.</em></h2>
         <div class="loop">
           <figure aria-label="Seed-stage cycle for deploying a compact model, collecting opt-in robot runs and fine-tuning the next release.">
@@ -481,12 +483,21 @@
         <p class="future-option"><strong>Post-seed option</strong><span>If deployed models still fall short of customer needs after fine-tuning, we may pretrain our own WAM or VLA foundation model.</span></p>
       </section>
 
-      <section id="slide-24" aria-label="Slide 24" class="slide appendix-slide accounts-slide" data-title="Appendix E — Target accounts" aria-hidden="true" inert>
-        <p class="appendix-tag">APPENDIX E / DESIGN PARTNERS</p>
+      <section id="slide-24" aria-label="Slide 24" class="slide appendix-slide accounts-slide" data-title="Appendix D — Target accounts" aria-hidden="true" inert>
+        <p class="appendix-tag">APPENDIX D / DESIGN PARTNERS</p>
         <h2 class="commercial-title">Target <em>accounts.</em></h2>
         <div class="target-directory">
           <div class="target-row target-division">
             <div class="target-platform"><strong>VLA</strong></div>
+            <h3>Autonomous Driving</h3>
+            <ul class="target-logos" aria-label="Autonomous driving target accounts">
+              <li><a class="account-logo mark-honda" href="https://global.honda/en/tech/Automated_drive_safety_and_driver_assistive_technologies/" target="_blank" rel="noopener noreferrer"><img src="assets/accounts/honda.svg" alt="Honda"></a></li>
+              <li><a class="account-logo mark-toyota" href="https://global.toyota/en/newsroom/corporate/44960881.html" target="_blank" rel="noopener noreferrer"><img src="assets/accounts/toyota.svg" alt="Toyota"></a></li>
+              <li><a class="account-logo mark-waymo" href="https://waymo.com/waymo-driver/" target="_blank" rel="noopener noreferrer"><img src="assets/accounts/waymo.svg" alt="Waymo"></a></li>
+            </ul>
+          </div>
+          <div class="target-row">
+            <div class="target-platform"></div>
             <h3>AMRs</h3>
             <ul class="target-logos" aria-label="AMRs target accounts">
               <li><a class="account-logo mark-mir" href="https://mobile-industrial-robots.com/" target="_blank" rel="noopener noreferrer"><img src="assets/accounts/mir.svg" alt="MiR"></a></li>
@@ -527,10 +538,10 @@
         </div>
       </section>
 
-      <section id="slide-25" aria-label="Slide 25" class="slide appendix-slide compression-results cr-appendix cr-libero" data-title="Appendix F — LIBERO-Plus by suite" aria-hidden="true" inert>
+      <section id="slide-25" aria-label="Slide 25" class="slide appendix-slide compression-results cr-appendix cr-libero" data-title="Appendix E — LIBERO-Plus by suite" aria-hidden="true" inert>
         <div class="cr-content">
           <header>
-            <p class="cr-kicker">Appendix F / Benchmark results</p>
+            <p class="cr-kicker">Appendix E / Benchmark results</p>
             <h2 class="cr-title">LIBERO-Plus <em>by suite.</em></h2>
           </header>
           <table class="cr-table cr-suite-table" aria-label="Simulated task success rates on the four LIBERO-Plus suites">
@@ -550,10 +561,10 @@
         </div>
       </section>
 
-      <section id="slide-26" aria-label="Slide 26" class="slide appendix-slide compression-results cr-appendix cr-factory" data-title="Appendix G — G1-Factory by task" aria-hidden="true" inert>
+      <section id="slide-26" aria-label="Slide 26" class="slide appendix-slide compression-results cr-appendix cr-factory" data-title="Appendix F — G1-Factory by task" aria-hidden="true" inert>
         <div class="cr-content">
           <header>
-            <p class="cr-kicker">Appendix G / Benchmark results</p>
+            <p class="cr-kicker">Appendix F / Benchmark results</p>
             <h2 class="cr-title">G1-Factory <em>by task.</em></h2>
             <p class="cr-intro">GR00T N1.7 success rates on nine simulated Unitree G1 factory tasks.</p>
           </header>

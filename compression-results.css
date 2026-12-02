@@ -37,12 +37,24 @@
 }
 .cr-summary .cr-score dt { font-weight: 500; font-size: 39px; line-height: 1.06; letter-spacing: -.045em; }
 .cr-summary .cr-score dt > span { display: block; margin-top: 6px; color: var(--cr-caption); font-size: 19px; font-weight: 400; letter-spacing: -.015em; }
+.cr-summary .cr-score dt b { color: var(--cr-ink); font-size: 1.08em; font-weight: 600; }
 .cr-summary .cr-hf-model { display: inline-flex; align-items: center; gap: .27em; font-weight: inherit; }
 .cr-summary .cr-hf-model img { width: 1.13em; height: auto; }
 .cr-summary .cr-score dd { display: grid; grid-template-columns: minmax(0, 1fr) 145px; align-items: center; gap: 40px; }
 .cr-summary .cr-score dd strong { color: var(--cr-body); text-align: right; font-size: 52px; font-weight: 450; letter-spacing: -.055em; line-height: 1; font-variant-numeric: tabular-nums; }
-.cr-summary .cr-track { display: block; height: 9px; background: #282e3c; }
+.cr-summary .cr-result { display: grid; justify-items: end; gap: 5px; }
+.cr-summary .cr-result small { color: var(--cr-caption); font-size: 17px; line-height: 1; }
+.cr-summary .cr-track { --bf16: 79.8%; position: relative; display: block; height: 9px; background: #282e3c; }
 .cr-summary .cr-track::before { content: ""; display: block; width: var(--score); height: 100%; background: #95a2c9; }
+.cr-summary .cr-marker {
+  position: absolute; left: var(--bf16); top: 50%; transform: translate(-50%, -50%);
+  width: 1.5px; height: 24px; background: var(--cr-ink);
+}
+.cr-summary .cr-bf16-label {
+  position: absolute; right: calc(100% - var(--bf16)); bottom: calc(100% + 13px);
+  color: var(--cr-body); font: 400 18px/1.1 var(--font-body); white-space: nowrap;
+}
+.cr-summary .cr-bf16-label b { color: var(--cr-ink); font-weight: 600; }
 .cr-summary .cr-lead { background: var(--cr-highlight); box-shadow: inset 4px 0 var(--cr-accent); }
 .cr-summary .cr-lead :is(dt, dd strong) { color: var(--cr-accent); }
 .cr-summary .cr-lead .cr-track::before { background: var(--cr-accent); }
@@ -115,7 +127,13 @@
   .cr-summary .cr-score dt > span { margin-top: 3px; font-size: 12px; }
   .cr-summary .cr-score dd { display: block; }
   .cr-summary .cr-score dd strong { position: absolute; top: 20px; right: 12px; font-size: clamp(28px, 7.6vw, 40px); }
+  .cr-summary .cr-result { position: absolute; top: 12px; right: 12px; gap: 2px; }
+  .cr-summary .cr-score .cr-result strong { position: static; }
+  .cr-summary .cr-result small { font-size: 11px; }
   .cr-summary .cr-track { margin-top: 12px; height: 5px; }
+  .cr-summary .cr-marker { height: 13px; }
+  .cr-summary .cr-lead { padding-bottom: 34px; }
+  .cr-summary .cr-bf16-label { bottom: auto; top: calc(100% + 7px); font-size: 12px; }
   .compression-results .cr-summary-note { display: block; margin-top: 19px; }
   .compression-results .cr-method, .cr-appendix .cr-notes p { font-size: 13px; line-height: 1.45; }
   .cr-summary .cr-summary-note a { display: inline-block; margin-top: 8px; }
