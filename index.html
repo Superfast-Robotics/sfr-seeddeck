@@ -53,7 +53,7 @@
   <link rel="stylesheet" href="seeddeck-v29.css?v=12m">
   <link rel="stylesheet" href="model-loop.css?v=2">
   <link rel="stylesheet" href="model-paths.css?v=38">
-  <link rel="stylesheet" href="compression-results.css?v=52">
+  <link rel="stylesheet" href="compression-results.css?v=53">
   <script src="model-paths.js?v=36" defer></script>
 </head>
 <body>
@@ -191,7 +191,7 @@
   <p class="benchmark-metric-footnote">Speculative decoding · Galaxy S26 · batch 1 · Baseline speedup = 100%</p>
 </section>
 
-      <section id="slide-11" aria-label="Slide 11" class="slide compression-results" data-title="GR00T vs. SmolVLA on LIBERO-Plus" aria-hidden="true" inert>
+      <section id="slide-11" aria-label="Slide 11" class="slide compression-results cr-summary" data-title="GR00T vs. SmolVLA on LIBERO-Plus" aria-hidden="true" inert>
         <div class="cr-content">
           <header class="cr-header">
             <div>
@@ -200,30 +200,26 @@
             </div>
             <div class="cr-gap">
               <strong>+25.2 <small>pts</small></strong>
-              <p>322 MB GR00T vs. SmolVLA<br>in reported average success</p>
+              <p>322 MB GR00T over SmolVLA<br>in reported average success</p>
             </div>
           </header>
-          <table class="cr-table" aria-label="LIBERO-Plus success rates for two Superfast Robotics GR00T N1.7 models and the SmolVLA baseline reported by the ELMO authors">
-            <colgroup><col class="cr-model-col"><col span="4"><col class="cr-avg-col"></colgroup>
-            <thead><tr><th scope="col">Model</th><th scope="col">Spatial</th><th scope="col">Object</th><th scope="col">Goal</th><th scope="col">Long</th><th scope="col" class="cr-avg">Average</th></tr></thead>
-            <tbody>
-              <tr class="cr-lead">
-                <th scope="row"><strong>GR00T N1.7</strong><span>322 MB · Superfast Robotics</span></th>
-                <td>87.6%</td><td>79.0%</td><td>75.5%</td><td>59.4%</td><td class="cr-avg"><strong>75.4%</strong></td>
-              </tr>
-              <tr>
-                <th scope="row"><strong>GR00T N1.7</strong><span>479 MB · Superfast Robotics</span></th>
-                <td>90.5%</td><td>79.3%</td><td>75.7%</td><td>66.7%</td><td class="cr-avg"><strong>78.0%</strong></td>
-              </tr>
-              <tr class="cr-reference">
-                <th scope="row"><strong class="cr-hf-model"><img src="assets/huggingface-logo.svg" width="95" height="88" alt="Hugging Face">SmolVLA</strong><span>ELMO study baseline</span></th>
-                <td>56.4%</td><td>56.1%</td><td>51.7%</td><td>36.9%</td><td class="cr-avg"><strong>50.2%</strong><small> ± 0.8 pts</small></td>
-              </tr>
-            </tbody>
-          </table>
-          <footer class="cr-method">
-            <p>GR00T: Superfast Robotics runs, averaged across four suites.</p>
-            <p>SmolVLA: ELMO authors’ evaluation, pooled over 10,030 variants. ± denotes standard error across three training seeds. <a href="https://arxiv.org/html/2611.34741v1#S4.SS4.tab1" target="_blank" rel="noopener noreferrer">Table 1 ↗</a></p>
+          <dl class="cr-scores" aria-label="Reported average task success">
+            <div class="cr-score cr-lead">
+              <dt>GR00T N1.7 <span>322 MB · Superfast Robotics</span></dt>
+              <dd><i class="cr-track" aria-hidden="true" style="--score:75.4%"></i><strong>75.4%</strong></dd>
+            </div>
+            <div class="cr-score">
+              <dt>GR00T N1.7 <span>479 MB · Superfast Robotics</span></dt>
+              <dd><i class="cr-track" aria-hidden="true" style="--score:78%"></i><strong>78.0%</strong></dd>
+            </div>
+            <div class="cr-score cr-baseline">
+              <dt><strong class="cr-hf-model"><img src="assets/huggingface-logo.svg" width="95" height="88" alt="Hugging Face">SmolVLA</strong><span>ELMO study baseline</span></dt>
+              <dd><i class="cr-track" aria-hidden="true" style="--score:50.2%"></i><strong>50.2%</strong></dd>
+            </div>
+          </dl>
+          <footer class="cr-method cr-summary-note">
+            <p>Superfast Robotics averages four suites. The ELMO study pools task variants.</p>
+            <a href="#25">Results by suite <span aria-hidden="true">→</span></a>
           </footer>
         </div>
       </section>
@@ -294,7 +290,7 @@
         <p class="commercial-subtitle">Seed goal · 3 design partners (1 in Korea, 2 in the US)</p>
         <div class="commercial-partners">
           <article class="discussion-lane">
-            <h3>VLA<span>AMRs</span></h3>
+            <h3>VLA<span>Autonomous Driving and AMRs</span></h3>
             <p class="discussion-status">In discussion</p>
             <ul class="discussion-logos" aria-label="VLA companies in discussion">
               <li><a class="account-logo mark-naver-labs" href="https://naverlabs.com/en" target="_blank" rel="noopener noreferrer"><img src="assets/accounts/naver-labs.png" alt="NAVER LABS"></a></li>
@@ -531,10 +527,60 @@
         </div>
       </section>
 
+      <section id="slide-25" aria-label="Slide 25" class="slide appendix-slide compression-results cr-appendix cr-libero" data-title="Appendix F — LIBERO-Plus by suite" aria-hidden="true" inert>
+        <div class="cr-content">
+          <header>
+            <p class="cr-kicker">Appendix F / Benchmark results</p>
+            <h2 class="cr-title">LIBERO-Plus <em>by suite.</em></h2>
+          </header>
+          <table class="cr-table cr-suite-table" aria-label="Simulated task success rates on the four LIBERO-Plus suites">
+            <colgroup><col class="cr-model-col"><col span="4"><col class="cr-avg-col"></colgroup>
+            <thead><tr><th scope="col">Model</th><th scope="col">Spatial</th><th scope="col">Object</th><th scope="col">Goal</th><th scope="col">Long</th><th scope="col" class="cr-avg">Average</th></tr></thead>
+            <tbody>
+              <tr class="cr-lead"><th scope="row"><strong>322.2 MB</strong><span>GR00T · 21.4× smaller</span></th><td>87.6%</td><td>79.0%</td><td>75.5%</td><td>59.4%</td><td class="cr-avg"><strong>75.4%</strong></td></tr>
+              <tr><th scope="row"><strong>478.8 MB</strong><span>GR00T · 14.4× smaller</span></th><td>90.5%</td><td>79.3%</td><td>75.7%</td><td>66.7%</td><td class="cr-avg"><strong>78.0%</strong></td></tr>
+              <tr><th scope="row"><strong>6.91 GB</strong><span>GR00T · original BF16</span></th><td>91.6%</td><td>82.4%</td><td>77.2%</td><td>67.9%</td><td class="cr-avg"><strong>79.8%</strong></td></tr>
+              <tr><th scope="row"><strong class="cr-hf-model"><img src="assets/huggingface-logo.svg" width="95" height="88" alt="Hugging Face">SmolVLA</strong><span>ELMO study baseline</span></th><td>56.4%</td><td>56.1%</td><td>51.7%</td><td>36.9%</td><td class="cr-avg"><strong>50.2%</strong></td></tr>
+            </tbody>
+          </table>
+          <footer class="cr-notes">
+            <div><h3>Superfast Robotics</h3><p>One trial per variant across seven perturbation types (~2,400–2,600 per suite). The reported average weights each suite equally. The 322.2 and 478.8 MB files use 0.75 and 1.11 effective bits per weight, respectively.</p></div>
+            <div><h3>SmolVLA · <a href="https://arxiv.org/html/2611.34741v1#S4.SS4.tab1" target="_blank" rel="noopener noreferrer">ELMO Table 1 ↗</a></h3><p>The authors trained on clean LIBERO and pooled 10,030 variants per seed. They removed filename metadata from instructions and kept the language variants. The mean across three training seeds was 50.2% ± 0.8 points (standard error).</p></div>
+          </footer>
+        </div>
+      </section>
+
+      <section id="slide-26" aria-label="Slide 26" class="slide appendix-slide compression-results cr-appendix cr-factory" data-title="Appendix G — G1-Factory by task" aria-hidden="true" inert>
+        <div class="cr-content">
+          <header>
+            <p class="cr-kicker">Appendix G / Benchmark results</p>
+            <h2 class="cr-title">G1-Factory <em>by task.</em></h2>
+            <p class="cr-intro">GR00T N1.7 success rates on nine simulated Unitree G1 factory tasks.</p>
+          </header>
+          <table class="cr-table cr-factory-table" aria-label="G1-Factory success rates for the NVIDIA-reported baseline, Superfast Robotics' baseline run and two compressed models">
+            <colgroup><col class="cr-task-col"><col span="4"></colgroup>
+            <thead><tr><th scope="col">Task</th><th scope="col">6.91 GB<span>NVIDIA reported</span></th><th scope="col">6.91 GB<span>Superfast baseline</span></th><th scope="col" class="cr-featured">322 MB<span>Superfast</span></th><th scope="col">197 MB<span>Superfast</span></th></tr></thead>
+            <tbody>
+              <tr class="cr-factory-mean"><th scope="row">Average</th><td>69.4%</td><td>75.1%</td><td class="cr-featured">72.3%</td><td>65.0%</td></tr>
+              <tr><th scope="row">Box lift</th><td>98%</td><td>100%</td><td class="cr-featured">99%</td><td>100%</td></tr>
+              <tr><th scope="row">Box lift from floor</th><td>96%</td><td>94%</td><td class="cr-featured">90%</td><td>88%</td></tr>
+              <tr><th scope="row">Box from table to shelf</th><td>77%</td><td>75%</td><td class="cr-featured">67%</td><td>64%</td></tr>
+              <tr><th scope="row">Drill lift</th><td>66%</td><td>91%</td><td class="cr-featured">91%</td><td>84%</td></tr>
+              <tr><th scope="row">Drill lift with obstacle</th><td>75%</td><td>73%</td><td class="cr-featured">69%</td><td>47%</td></tr>
+              <tr><th scope="row">Drill pick and place</th><td>69%</td><td>85%</td><td class="cr-featured">83%</td><td>82%</td></tr>
+              <tr><th scope="row">Pick drill from holder</th><td>44%</td><td>40%</td><td class="cr-featured">34%</td><td>19%</td></tr>
+              <tr><th scope="row">Push button</th><td>42%</td><td>73%</td><td class="cr-featured">71%</td><td>63%</td></tr>
+              <tr><th scope="row">Push shelf forward</th><td>58%</td><td>45%</td><td class="cr-featured">47%</td><td>38%</td></tr>
+            </tbody>
+          </table>
+          <footer class="cr-method"><p>Superfast ran 100 episodes per task (seed 42). The 322 and 197 MB files use 0.75 and 0.46 effective bits per weight.</p><p><a href="https://github.com/NVlabs/G1-Factory/tree/81cf7909b13fe1a961aae9a4e457a5e786e4df8c" target="_blank" rel="noopener noreferrer">Benchmark at 81cf790 ↗</a> <span class="cr-divider">·</span> <a href="https://huggingface.co/nvidia/G1-Factory-GR00T-1.7" target="_blank" rel="noopener noreferrer">NVIDIA baseline checkpoint ↗</a></p></footer>
+        </div>
+      </section>
+
       <footer class="deck-controls" aria-label="Presentation controls">
         <div class="control-tools"><button id="toggle-overview" type="button" title="Slide overview (O)" aria-label="Slide overview">▦</button><button id="toggle-motion" type="button" title="Pause or resume motion (P)" aria-label="Pause motion">Ⅱ</button><button id="fullscreen" type="button" title="Full screen (F)" aria-label="Full screen">⛶</button></div>
         <span class="control-hint">← → to navigate</span>
-        <div class="control-pagination"><button id="prev-slide" type="button" aria-label="Previous slide">←</button><span><span id="current-slide">01</span><span class="page-slash">/</span><span id="total-slides">24</span></span><button id="next-slide" type="button" aria-label="Next slide">→</button></div>
+        <div class="control-pagination"><button id="prev-slide" type="button" aria-label="Previous slide">←</button><span><span id="current-slide">01</span><span class="page-slash">/</span><span id="total-slides">26</span></span><button id="next-slide" type="button" aria-label="Next slide">→</button></div>
       </footer>
       <div class="progress-track" aria-hidden="true"><div id="progress-fill"></div></div>
     </div>
